@@ -1,0 +1,38 @@
+/* Capas de la transición: fijas, por encima de todo y sin bloquear el ratón */
+.transicion-franja,
+.transicion-bloque,
+.transicion-tarjeta,
+.transicion-caida {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* Franja: muy ancha, inclinada y con el borde derecho cortado en diagonal */
+.transicion-franja {
+  left: -20vw;
+  width: 150vw;
+  height: 36vh;
+  transform-origin: left center;
+  rotate: -14deg;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+}
+
+/* Bloque: ocupa toda la pantalla */
+.transicion-bloque {
+  inset: 0;
+}
+
+/* Tarjeta: una cuarta parte de la pantalla, con los extremos inclinados */
+.transicion-tarjeta {
+  left: -5vw;
+  width: 110vw;
+  height: 26vh;
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%);
+}
+
+/* Franja vertical: más alta que la pantalla (la inclinación se la da motion con skewX) */
+.transicion-caida {
+  top: -10vh;
+  width: 30vw;
+  height: 120vh;
+}

@@ -1,0 +1,206 @@
+/* El centro del vídeo es blanco: título oscuro, como tu nombre en el menú */
+.titulo-contacto {
+  color: rgba(10, 10, 18, 0.9);
+  text-shadow: 5px 5px 0 rgba(60, 226, 255, 0.55);
+}
+
+/* ===== Frase de disponibilidad ===== */
+
+.disponible {
+  position: absolute;
+  top: 27vh;
+  left: 3vw;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 26px 6px 14px;
+  background: var(--color-seleccion);
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 17px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-texto);
+}
+
+/* Punto blanco que "late", como un indicador de "en línea" */
+.disponible-punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-texto);
+  animation: latido 1.4s ease-in-out infinite;
+}
+
+@keyframes latido {
+  50% {
+    opacity: 0.25;
+    scale: 0.7;
+  }
+}
+
+/* ===== Lista de canales ===== */
+
+.canales {
+  position: absolute;
+  top: 38vh;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.canal {
+  display: flex;
+  width: min(560px, 92vw);
+  height: 76px;
+  cursor: pointer;
+  user-select: none;
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.canal.activo {
+  translate: 22px 0;
+}
+
+/* Imagen del personaje, cortada en diagonal */
+.canal-imagen {
+  position: relative;
+  flex-shrink: 0;
+  width: 190px;
+  background-size: cover;
+  background-position: center;
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+}
+
+.canal-rol {
+  position: absolute;
+  left: 10px;
+  bottom: 2px;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 32px;
+  text-transform: uppercase;
+  color: var(--color-rol);
+  text-shadow: 2px 2px 0 #000000;
+  rotate: -14deg;
+}
+
+/* Barra con el nombre del canal y el enlace */
+.canal-barra {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: -26px;
+  padding: 0 28px 0 54px;
+  background: rgba(8, 10, 24, 0.94);
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+  color: var(--color-texto);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.activo .canal-barra {
+  background: linear-gradient(90deg, #ffffff 0 93%, var(--color-seleccion) 93% 100%);
+  color: var(--color-oscuro);
+}
+
+.canal-nombre {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 28px;
+  letter-spacing: 3px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.canal-usuario {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ===== Ficha del canal seleccionado ===== */
+
+.ficha {
+  position: absolute;
+  top: 30vh;
+  right: 4vw;
+  width: min(460px, 40vw);
+  padding: 22px 26px 26px;
+  background: rgba(5, 12, 40, 0.92);
+  border-top: 4px solid var(--color-seleccion);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 5% 100%);
+}
+
+.ficha-cabecera {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 2px 14px;
+  background: var(--color-acento);
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-oscuro);
+}
+
+/* Lista de datos: etiqueta a la izquierda y valor a la derecha */
+.ficha-datos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 16px;
+  margin-bottom: 20px;
+}
+
+.ficha-datos dt {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-acento);
+}
+
+.ficha-datos dd {
+  font-size: 16px;
+  color: var(--color-texto);
+  word-break: break-all;
+}
+
+.ficha-botones {
+  display: flex;
+  gap: 10px;
+}
+
+.ficha-boton {
+  padding: 8px 18px;
+  border: 2px solid var(--color-texto);
+  background: none;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-texto);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ficha-boton:hover {
+  background: var(--color-texto);
+  color: var(--color-oscuro);
+}
+
+/* El botón principal, relleno de blanco */
+.ficha-boton.principal {
+  background: var(--color-texto);
+  color: var(--color-oscuro);
+}
+
+.ficha-boton.principal:hover {
+  background: var(--color-acento);
+}

@@ -1,0 +1,52 @@
+/* Bloque fijo abajo a la derecha */
+.ayuda-teclas {
+  position: absolute;
+  right: 3vw;
+  bottom: 4vh;
+  z-index: 10;
+  display: flex;
+  gap: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(5, 12, 40, 0.75);
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-texto);
+  user-select: none;
+}
+
+/* Cada pareja "tecla + acción" en una línea */
+.ayuda-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* La "tecla": cápsula oscura con letras blancas */
+.tecla {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(5, 15, 50, 0.85);
+  border: 1px solid rgba(60, 226, 255, 0.6);
+  font-size: 12px;
+}
+
+/* Las teclas que se pueden pulsar con el ratón: quitamos el aspecto de botón */
+.ayuda-boton {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Al pasar el ratón, el texto se ilumina en cian */
+.ayuda-boton:hover {
+  color: var(--color-acento);
+}

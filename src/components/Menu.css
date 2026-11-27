@@ -1,0 +1,135 @@
+/* Posición del menú: a la derecha, sobre el agua, centrado en vertical */
+.menu {
+  position: absolute;
+  top: 50%;
+  right: 10vw;
+  transform: translateY(-50%);
+}
+
+/* Quitamos los puntos de la lista */
+.menu ul {
+  list-style: none;
+}
+
+/* Cada opción: letra Anton, cursiva y en mayúsculas */
+.menu-opcion {
+  width: fit-content;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.25s ease;
+}
+
+/* Caja que agrupa las 4 capas. Todas miden lo mismo que esta caja */
+/* Caja que agrupa las 4 capas. Todas miden lo mismo que esta caja */
+.opcion-caja {
+  position: relative;
+  display: inline-block;
+  padding: 0.14em 0.8em 0.06em 0.9em;
+  animation: entrada-opcion 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Entrada de cada opción: aparece deslizándose desde la derecha */
+@keyframes entrada-opcion {
+  from {
+    opacity: 0;
+    translate: 90px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Forma de la cuña: punta a la IZQUIERDA y lado ancho a la derecha */
+.cuna,
+.cuna-sombra,
+.texto-rojo {
+  clip-path: polygon(0% 68%, 100% 0%, 88% 100%);
+}
+
+/* Capa 1: sombra rosa, un poco desplazada hacia abajo */
+.cuna-sombra {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(235, 80, 140, 0.85);
+  transform-origin: right center;
+  transform: translate(-0.08em, 0.1em) scaleX(0);
+}
+
+/* Capa 2: cuña blanca */
+.cuna {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #ffffff;
+  transform-origin: right center;
+  transform: scaleX(0);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Capa 3: el texto normal (cian) */
+.texto-base {
+  position: relative;
+  z-index: 3;
+  color: var(--color-acento);
+  text-shadow: 3px 3px 0 rgba(5, 15, 50, 0.6);
+  transition: color 0.12s ease;
+}
+
+/* Capa 4: copia del texto en rojo, recortada con la forma de la cuña */
+.texto-rojo {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: inherit;
+  color: var(--color-seleccion);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+/* ===== Cuando la opción está seleccionada ===== */
+
+/* La cuña blanca crece de derecha a izquierda */
+.activa .cuna {
+  transform: scaleX(1);
+}
+
+/* La sombra rosa aparece con un rebote */
+.activa .cuna-sombra {
+  animation: rebote-sombra 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* La parte del texto fuera de la cuña se vuelve oscura */
+.activa .texto-base {
+  color: var(--color-oscuro);
+  text-shadow: none;
+}
+
+/* La parte del texto dentro de la cuña se ve roja */
+.activa .texto-rojo {
+  opacity: 1;
+}
+
+/* Animación del rebote: crece, se pasa un poco, vuelve y se asienta */
+@keyframes rebote-sombra {
+  0% {
+    transform: translate(-0.08em, 0.1em) scaleX(0);
+  }
+  60% {
+    transform: translate(-0.12em, 0.14em) scaleX(1.15) scaleY(1.15);
+  }
+  80% {
+    transform: translate(-0.07em, 0.09em) scaleX(0.97) scaleY(0.97);
+  }
+  100% {
+    transform: translate(-0.08em, 0.1em) scaleX(1) scaleY(1);
+  }
+}

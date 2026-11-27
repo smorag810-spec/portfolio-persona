@@ -1,0 +1,188 @@
+/* ===== Lista de categorías (estilo Social Link) ===== */
+
+.rangos {
+  position: absolute;
+  top: 30vh;
+  left: 2vw;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+}
+
+/* Cada fila: número romano + barra */
+.rango {
+  display: flex;
+  align-items: stretch;
+  width: min(560px, 90vw);
+  height: 68px;
+  cursor: pointer;
+  user-select: none;
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rango.activa {
+  translate: 18px 0;
+}
+
+/* Número romano en un bloque oscuro inclinado */
+.rango-numero {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  background: var(--color-oscuro);
+  clip-path: polygon(20% 0, 100% 0, 80% 100%, 0 100%);
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--color-texto);
+}
+
+/* Barra: cian normalmente */
+.rango-barra {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: -6px;
+  padding: 0 26px 0 22px;
+  background: var(--color-acento);
+  clip-path: polygon(2% 0, 100% 0, 97% 100%, 0 100%);
+  color: var(--color-oscuro);
+  transition: background 0.2s ease;
+}
+
+/* Seleccionada: blanca, con una sombra roja a la derecha */
+.activa .rango-barra {
+  background: linear-gradient(90deg, #ffffff 0 96%, var(--color-seleccion) 96% 100%);
+}
+
+/* Título y subtítulo, uno encima de otro */
+.rango-textos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.rango-titulo {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 30px;
+  text-transform: uppercase;
+}
+
+/* Subtítulo en una franja oscura, como en el juego */
+.rango-subtitulo {
+  width: fit-content;
+  margin-top: 3px;
+  padding: 1px 8px;
+  background: var(--color-fondo);
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-texto);
+}
+
+.rango-etiqueta {
+  align-self: flex-end;
+  margin-bottom: 14px;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.rango-valor {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 44px;
+  line-height: 1;
+}
+
+/* ===== Panel de barras de nivel ===== */
+
+.panel-skills {
+  position: absolute;
+  top: 24vh;
+  right: 4vw;
+  width: min(600px, 42vw);
+  padding: 22px 26px 24px;
+  background: rgba(5, 12, 40, 0.88);
+  border-left: 4px solid var(--color-acento);
+}
+
+/* Cabecera con el nombre de la categoría */
+.panel-skills-cabecera {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 2px 14px;
+  background: var(--color-acento);
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-oscuro);
+}
+
+/* Cada skill en una fila: chip, nombre, nivel y barra */
+.skill {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px 14px;
+  margin-bottom: 14px;
+  padding: 8px 16px 10px;
+  background: var(--color-oscuro);
+  clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%);
+}
+
+.skill-chip {
+  padding: 1px 8px;
+  background: #ffffff;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--color-oscuro);
+  rotate: -6deg;
+}
+
+.skill-nombre {
+  font-weight: bold;
+  font-size: 17px;
+  color: var(--color-texto);
+}
+
+.skill-nivel {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--color-acento);
+}
+
+.skill-nivel small {
+  font-size: 12px;
+}
+
+/* La barra ocupa toda la fila de abajo (de la columna 1 a la última) */
+.skill-pista {
+  grid-column: 1 / -1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.skill-relleno {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-fondo-claro), var(--color-acento));
+}
+
+.panel-skills-descripcion {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #cfe8ff;
+}

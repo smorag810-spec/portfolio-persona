@@ -1,0 +1,28 @@
+/* Fuente Anton de Google Fonts: condensada y gruesa, como la del juego */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+/* Variables de color (tema Persona 3) */
+:root {
+  --color-fondo: #0a1a3f;
+  --color-fondo-claro: #1a4fa0;
+  --color-texto: #ffffff;
+  --color-acento: #3ce2ff;
+  --color-seleccion: #ff2a3c;
+  --color-oscuro: #0a0a12;
+  --fuente-titulos: 'Anton', sans-serif;
+}
+
+/* Reset: quita los márgenes que pone el navegador por defecto */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Estilos de toda la página */
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--color-texto);
+  background: linear-gradient(160deg, var(--color-fondo-claro), var(--color-fondo));
+}

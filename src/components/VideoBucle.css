@@ -1,0 +1,21 @@
+/* Contenedor fijo a pantalla completa, detrás de todo */
+.video-bucle {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #ffffff;
+}
+
+/* Las dos copias, una encima de la otra */
+.video-bucle video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* La copia que no toca: invisible al instante (sin fundido, para que no se mezclen) */
+.video-bucle .escondido {
+  opacity: 0;
+}
