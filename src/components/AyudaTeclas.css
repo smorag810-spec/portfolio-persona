@@ -50,3 +50,30 @@
 .ayuda-boton:hover {
   color: var(--color-acento);
 }
+
+/* ===== Móvil: no hay teclado, así que solo dejamos los botones ===== */
+@media (max-width: 768px) {
+  .ayuda-teclas {
+    left: 50%;
+    right: auto;
+    bottom: 2vh;
+    translate: -50% 0;
+    gap: 22px;
+    padding: 8px 18px;
+  }
+
+  /* Ocultamos las indicaciones que no se pueden pulsar (↑ ↓, Enter...) */
+  .ayuda-fila:not(.ayuda-boton) {
+    display: none;
+  }
+
+  /* Y el dibujo de la tecla: en el móvil basta con el texto */
+  .ayuda-teclas .tecla {
+    display: none;
+  }
+
+  /* Si no queda ningún botón (como en el menú), escondemos la cápsula entera */
+  .ayuda-teclas:not(:has(.ayuda-boton)) {
+    display: none;
+  }
+}

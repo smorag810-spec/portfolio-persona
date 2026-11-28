@@ -139,3 +139,33 @@
   color: var(--color-texto);
   font-weight: bold;
 }
+
+/* ===== Móvil ===== */
+@media (max-width: 768px) {
+  .proyectos {
+    top: 22vh;
+    left: 3vw;
+    width: 94vw;
+  }
+
+  /* Solo 3 columnas: número, lenguaje y nombre */
+  .proyecto-fila {
+    grid-template-columns: 22px auto 1fr;
+    gap: 10px;
+    padding: 10px 16px 10px 12px;
+  }
+
+  .proyecto-estado,
+  .proyecto-flecha {
+    display: none;
+  }
+
+  .proyecto-nombre {
+    font-size: 18px;
+  }
+
+  .proyecto-detalle {
+    padding: 0 16px 0 44px;
+    font-size: 14px;
+  }
+}

@@ -61,8 +61,9 @@ function Menu() {
               key={opcion.id}
               className={esActiva ? 'menu-opcion activa' : 'menu-opcion'}
               style={{
-                fontSize: `${opcion.tamano}px`,
-                marginLeft: `${opcion.sangria}px`,
+                // La escala la decide el CSS: 1 en ordenador, más pequeña en el móvil
+                fontSize: `calc(${opcion.tamano}px * var(--escala-menu))`,
+                marginLeft: `calc(${opcion.sangria}px * var(--escala-menu))`,
                 opacity: opacidad,
               }}
               onMouseEnter={() => setSeleccionada(indice)}

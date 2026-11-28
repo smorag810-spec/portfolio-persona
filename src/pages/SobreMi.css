@@ -155,3 +155,51 @@
   line-height: 1.6;
   color: #cfe8ff;
 }
+
+/* ===== Móvil ===== */
+@media (max-width: 768px) {
+  .tarjetas {
+    top: 24vh;
+  }
+
+  .tarjeta {
+    width: 94vw;
+    height: 60px;
+  }
+
+  .tarjeta-imagen {
+    width: 130px;
+  }
+
+  .tarjeta-rol {
+    font-size: 24px;
+  }
+
+  .tarjeta-barra {
+    padding-left: 40px;
+    font-size: 20px;
+  }
+
+  /* "Enter para ver" no tiene sentido en el móvil: se toca la tarjeta */
+  .tarjeta-pista {
+    display: none;
+  }
+
+  /* El retrato ocupa la parte de arriba a la derecha */
+  .retrato {
+    width: 70vw;
+    height: 62vh;
+  }
+
+  /* El panel, abajo y a lo ancho */
+  .panel-info {
+    left: 3vw;
+    right: 3vw;
+    bottom: 9vh;
+    padding: 20px 20px 22px 34px;
+  }
+
+  .panel-detalle {
+    font-size: 14px;
+  }
+}

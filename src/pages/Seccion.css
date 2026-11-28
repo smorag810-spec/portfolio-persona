@@ -27,3 +27,11 @@
   transform-origin: left top;
   user-select: none;
 }
+
+/* ===== Móvil ===== */
+@media (max-width: 768px) {
+  .titulo-seccion {
+    top: 5vh;
+    font-size: 3.4rem;
+  }
+}

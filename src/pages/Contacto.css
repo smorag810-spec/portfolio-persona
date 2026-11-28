@@ -204,3 +204,61 @@
 .ficha-boton.principal:hover {
   background: var(--color-acento);
 }
+
+/* ===== Móvil ===== */
+@media (max-width: 768px) {
+  .disponible {
+    top: 18vh;
+    right: 3vw;
+    font-size: 13px;
+  }
+
+  .canales {
+    top: 29vh;
+    gap: 8px;
+  }
+
+  .canal {
+    width: 94vw;
+    height: 60px;
+  }
+
+  .canal.activo {
+    translate: 12px 0;
+  }
+
+  .canal-imagen {
+    width: 120px;
+  }
+
+  .canal-rol {
+    font-size: 24px;
+  }
+
+  .canal-nombre {
+    font-size: 22px;
+  }
+
+  /* La ficha, abajo y a lo ancho */
+  .ficha {
+    top: auto;
+    bottom: 9vh;
+    left: 3vw;
+    right: 3vw;
+    width: auto;
+    padding: 16px 18px 18px;
+  }
+
+  .ficha-datos {
+    gap: 6px 12px;
+    margin-bottom: 14px;
+  }
+
+  .ficha-datos dd {
+    font-size: 14px;
+  }
+
+  .ficha-boton {
+    font-size: 14px;
+  }
+}

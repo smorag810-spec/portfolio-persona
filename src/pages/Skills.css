@@ -186,3 +186,74 @@
   line-height: 1.5;
   color: #cfe8ff;
 }
+
+/* ===== Móvil: la lista arriba y las barras debajo ===== */
+@media (max-width: 768px) {
+  .rangos {
+    top: 17vh;
+    left: 1vw;
+    gap: 6px;
+  }
+
+  .rango {
+    width: 94vw;
+    height: 44px;
+  }
+
+  .rango.activa {
+    translate: 10px 0;
+  }
+
+  .rango-numero {
+    width: 34px;
+    font-size: 16px;
+  }
+
+  .rango-titulo {
+    font-size: 19px;
+  }
+
+  .rango-subtitulo {
+    font-size: 9px;
+  }
+
+  .rango-etiqueta {
+    margin-bottom: 8px;
+    font-size: 10px;
+  }
+
+  .rango-valor {
+    font-size: 26px;
+  }
+
+  .panel-skills {
+    top: auto;
+    bottom: 9vh;
+    left: 3vw;
+    right: 3vw;
+    width: auto;
+    padding: 14px 16px 6px;
+  }
+
+  .panel-skills-cabecera {
+    margin-bottom: 10px;
+  }
+
+  .skill {
+    margin-bottom: 6px;
+    padding: 5px 12px 7px;
+  }
+
+  .skill-nombre {
+    font-size: 15px;
+  }
+
+  .skill-nivel {
+    font-size: 18px;
+  }
+
+  /* No cabe todo: en el móvil quitamos la frase de descripción */
+  .panel-skills-descripcion {
+    display: none;
+  }
+}

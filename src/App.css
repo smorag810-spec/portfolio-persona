@@ -29,3 +29,13 @@
   font-size: clamp(2.2rem, 5vw, 5rem);
   color: rgba(10, 10, 18, 0.55);
 }
+
+/* ===== Móvil ===== */
+@media (max-width: 768px) {
+  /* Tu nombre, un poco más pequeño y menos inclinado */
+  .cabecera {
+    top: 5vh;
+    left: 4vw;
+    transform: rotate(8deg);
+  }
+}

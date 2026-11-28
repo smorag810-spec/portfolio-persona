@@ -4,6 +4,7 @@
   top: 50%;
   right: 10vw;
   transform: translateY(-50%);
+  --escala-menu: 1;
 }
 
 /* Quitamos los puntos de la lista */
@@ -131,5 +132,18 @@
   }
   100% {
     transform: translate(-0.08em, 0.1em) scaleX(1) scaleY(1);
+  }
+}
+
+/* ===== Móvil: pantallas de 768px o menos ===== */
+@media (max-width: 768px) {
+  /* El menú baja a la parte inferior y se hace más pequeño */
+  .menu {
+    top: auto;
+    bottom: 12vh;
+    right: auto;
+    left: 2vw;
+    transform: none;
+    --escala-menu: 0.58;
   }
 }
