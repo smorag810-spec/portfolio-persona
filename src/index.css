@@ -25,4 +25,6 @@ body {
   font-family: Arial, sans-serif;
   color: var(--color-texto);
   background: linear-gradient(160deg, var(--color-fondo-claro), var(--color-fondo));
+  /* Quita el recuadro gris que pone el móvil al tocar algo */
+  -webkit-tap-highlight-color: transparent;
 }

@@ -19,6 +19,13 @@ function Menu() {
   // Función de React Router para cambiar de página
   const navigate = useNavigate()
 
+  // Al tocar o hacer clic: la cuña salta a esa opción y, tras un instante, entramos.
+  // Así en el móvil también se ve la animación antes de cambiar de página
+  function elegir(indice) {
+    setSeleccionada(indice)
+    setTimeout(() => navigate(`/${opciones[indice].id}`), 300)
+  }
+
   // Escuchamos el teclado mientras el menú está en pantalla
   useEffect(() => {
     function alPulsarTecla(evento) {
@@ -66,8 +73,13 @@ function Menu() {
                 marginLeft: `calc(${opcion.sangria}px * var(--escala-menu))`,
                 opacity: opacidad,
               }}
-              onMouseEnter={() => setSeleccionada(indice)}
-              onClick={() => navigate(`/${opcion.id}`)}
+              // Solo el ratón selecciona al pasar por encima (en el móvil no existe "pasar por encima")
+              onPointerEnter={(evento) => {
+                if (evento.pointerType === 'mouse') {
+                  setSeleccionada(indice)
+                }
+              }}
+              onClick={() => elegir(indice)}
             >
               <div
                 className="opcion-caja"

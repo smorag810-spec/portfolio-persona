@@ -142,8 +142,19 @@ function Contacto() {
               key={item.id}
               className={indice === seleccionado ? 'canal activo' : 'canal'}
               style={{ '--color-rol': item.colorRol }}
-              onMouseEnter={() => setSeleccionado(indice)}
-              onClick={() => abrirCanal(item)}
+                            onPointerEnter={(evento) => {
+                if (evento.pointerType === 'mouse') {
+                  setSeleccionado(indice)
+                }
+              }}
+              // Primer toque: seleccionar. Segundo toque (o clic, que ya viene seleccionado): abrir
+              onClick={() => {
+                if (indice === seleccionado) {
+                  abrirCanal(item)
+                } else {
+                  setSeleccionado(indice)
+                }
+              }}
             >
               <div
                 className="canal-imagen"

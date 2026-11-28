@@ -137,8 +137,19 @@ function Proyectos() {
                 <li
                   key={proyecto.id}
                   className={esActivo ? 'proyecto activo' : 'proyecto'}
-                  onMouseEnter={() => setSeleccionado(indice)}
-                  onClick={() => abrirProyecto(proyecto)}
+                                    onPointerEnter={(evento) => {
+                    if (evento.pointerType === 'mouse') {
+                      setSeleccionado(indice)
+                    }
+                  }}
+                  // Primer toque: seleccionar. Segundo toque (o clic, que ya viene seleccionado): abrir
+                  onClick={() => {
+                    if (indice === seleccionado) {
+                      abrirProyecto(proyecto)
+                    } else {
+                      setSeleccionado(indice)
+                    }
+                  }}
                 >
                   <div className="proyecto-fila">
                     <span className="proyecto-numero">{indice + 1}</span>
