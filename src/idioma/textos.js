@@ -1,0 +1,209 @@
+// Todos los textos de la web, en español (es) y en inglés (en).
+// Para cambiar un texto, solo hay que tocarlo aquí.
+// Las dos versiones deben tener SIEMPRE las mismas claves.
+
+const textos = {
+  es: {
+    // Botón de idioma
+    cambiarIdioma: 'Cambiar idioma',
+
+    // Textos de la barra de teclas (abajo a la derecha)
+    teclas: {
+      seleccionar: 'Seleccionar',
+      confirmar: 'Confirmar',
+      volver: 'Volver',
+      ver: 'Ver',
+      ocultar: 'Ocultar',
+      categoria: 'Categoría',
+      verEnGithub: 'Ver en GitHub',
+      abrir: 'Abrir',
+      copiar: 'Copiar',
+    },
+
+    // Opciones del menú principal (la clave es el id de cada opción)
+    menu: {
+      'sobre-mi': 'Sobre mí',
+      skills: 'Skills',
+      proyectos: 'Proyectos',
+      contacto: 'Contacto',
+    },
+
+    sobreMi: {
+      titulo: 'Sobre mí',
+      pista: 'Enter para ver',
+      tarjetas: {
+        'sobre-mi': {
+          titulo: 'Sobre mí',
+          lineas: ['Samuel Mora Gómez', 'Desarrollador web en formación'],
+          detalle:
+            'Estudiante de 2.º de DAW en Madrid. Me encanta crear interfaces cuidadas y aprendo construyendo proyectos reales, como este portfolio.',
+        },
+        formacion: {
+          titulo: 'Formación',
+          lineas: ['Grado Superior en DAW', 'Madrid · Termino en 2027'],
+          detalle:
+            'Desarrollo de Aplicaciones Web: HTML, CSS, JavaScript, bases de datos y programación en servidor.',
+        },
+        idiomas: {
+          titulo: 'Idiomas',
+          lineas: ['Español · Nativo', 'Inglés · Nativo (B2 Cambridge)'],
+          detalle: 'Nací en Estados Unidos, así que hablo inglés y español desde pequeño.',
+        },
+      },
+    },
+
+    skills: {
+      titulo: 'Skills',
+      categorias: {
+        frontend: {
+          titulo: 'Frontend',
+          subtitulo: 'Lo que se ve en el navegador',
+          descripcion: 'Maquetación, estilos e interactividad. Este portfolio está hecho con React.',
+        },
+        backend: {
+          titulo: 'Backend',
+          subtitulo: 'La lógica del servidor',
+          descripcion: 'Programación del lado del servidor que estoy aprendiendo en DAW.',
+        },
+        'bases-de-datos': {
+          titulo: 'Bases de datos',
+          subtitulo: 'Guardar y consultar datos',
+          descripcion: 'Diseño de tablas y consultas para guardar la información de las aplicaciones.',
+        },
+        herramientas: {
+          titulo: 'Herramientas',
+          subtitulo: 'Mi equipo de trabajo',
+          descripcion: 'Lo que uso cada día para programar, probar y publicar.',
+        },
+      },
+    },
+
+    proyectos: {
+      titulo: 'Proyectos',
+      cabecera: 'Side projects · GitHub',
+      cargando: 'Now loading...',
+      error: 'No se han podido cargar los proyectos. Puedes verlos en',
+      miGithub: 'mi GitHub',
+      sinDescripcion: 'Sin descripción todavía.',
+      actualizado: 'Actualizado el',
+      verWeb: 'Ver la web',
+      // Formato de las fechas: "26 nov 2026"
+      formatoFecha: 'es-ES',
+    },
+
+    contacto: {
+      titulo: 'Contacto',
+      disponible: 'Disponible para prácticas y primer empleo como desarrollador web',
+      usuario: 'Usuario',
+      enlace: 'Enlace',
+      copiar: 'Copiar',
+      copiado: '¡Copiado!',
+      acciones: {
+        github: 'Ver mi código',
+        linkedin: 'Conectar conmigo',
+        email: 'Escribirme un correo',
+      },
+    },
+  },
+
+  en: {
+    cambiarIdioma: 'Change language',
+
+    teclas: {
+      seleccionar: 'Select',
+      confirmar: 'Confirm',
+      volver: 'Back',
+      ver: 'View',
+      ocultar: 'Hide',
+      categoria: 'Category',
+      verEnGithub: 'View on GitHub',
+      abrir: 'Open',
+      copiar: 'Copy',
+    },
+
+    menu: {
+      'sobre-mi': 'About me',
+      skills: 'Skills',
+      proyectos: 'Projects',
+      contacto: 'Contact',
+    },
+
+    sobreMi: {
+      titulo: 'About me',
+      pista: 'Enter to view',
+      tarjetas: {
+        'sobre-mi': {
+          titulo: 'About me',
+          lineas: ['Samuel Mora Gómez', 'Web developer in training'],
+          detalle:
+            "Second-year Web Application Development student in Madrid. I love building polished interfaces, and I learn by building real projects, like this portfolio.",
+        },
+        formacion: {
+          titulo: 'Education',
+          lineas: ['Higher Diploma in Web App Development', 'Madrid · Graduating in 2027'],
+          detalle:
+            'Web Application Development (DAW): HTML, CSS, JavaScript, databases and server-side programming.',
+        },
+        idiomas: {
+          titulo: 'Languages',
+          lineas: ['Spanish · Native', 'English · Native (Cambridge B2)'],
+          detalle: 'I was born in the United States, so I have spoken English and Spanish since I was a child.',
+        },
+      },
+    },
+
+    skills: {
+      titulo: 'Skills',
+      categorias: {
+        frontend: {
+          titulo: 'Frontend',
+          subtitulo: 'What you see in the browser',
+          descripcion: 'Layout, styling and interactivity. This portfolio is built with React.',
+        },
+        backend: {
+          titulo: 'Backend',
+          subtitulo: 'Server-side logic',
+          descripcion: "Server-side programming I'm learning in my course.",
+        },
+        'bases-de-datos': {
+          titulo: 'Databases',
+          subtitulo: 'Storing and querying data',
+          descripcion: 'Designing tables and queries to store application data.',
+        },
+        herramientas: {
+          titulo: 'Tools',
+          subtitulo: 'My everyday kit',
+          descripcion: 'What I use every day to code, test and deploy.',
+        },
+      },
+    },
+
+    proyectos: {
+      titulo: 'Projects',
+      cabecera: 'Side projects · GitHub',
+      cargando: 'Now loading...',
+      error: "Couldn't load the projects. You can see them on",
+      miGithub: 'my GitHub',
+      sinDescripcion: 'No description yet.',
+      actualizado: 'Updated',
+      verWeb: 'Visit site',
+      formatoFecha: 'en-GB',
+    },
+
+    contacto: {
+      titulo: 'Contact',
+      disponible: 'Open to internships and first jobs as a web developer',
+      usuario: 'User',
+      enlace: 'Link',
+      copiar: 'Copy',
+      copiado: 'Copied!',
+      acciones: {
+        github: 'See my code',
+        linkedin: 'Connect with me',
+        email: 'Send me an email',
+      },
+    },
+  },
+}
+
+export default textos

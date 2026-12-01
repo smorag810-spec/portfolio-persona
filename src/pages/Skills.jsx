@@ -4,17 +4,16 @@ import { AnimatePresence, motion } from 'motion/react'
 import videoFondo from '../assets/skills.mp4'
 import Transicion from '../components/Transicion'
 import AyudaTeclas from '../components/AyudaTeclas'
+import { useIdioma } from '../idioma/contexto'
 import './Seccion.css'
 import './Skills.css'
 
 // Categorías de habilidades. ¡Ajusta los niveles (0-100) con sinceridad!
+// Los títulos y descripciones están en textos.js (skills.categorias)
 const categorias = [
   {
     id: 'frontend',
     numero: 'I',
-    titulo: 'Frontend',
-    subtitulo: 'Lo que se ve en el navegador',
-    descripcion: 'Maquetación, estilos e interactividad. Este portfolio está hecho con React.',
     skills: [
       { nombre: 'HTML', nivel: 80 },
       { nombre: 'CSS', nivel: 75 },
@@ -25,9 +24,6 @@ const categorias = [
   {
     id: 'backend',
     numero: 'II',
-    titulo: 'Backend',
-    subtitulo: 'La lógica del servidor',
-    descripcion: 'Programación del lado del servidor que estoy aprendiendo en DAW.',
     skills: [
       { nombre: 'Java', nivel: 55 },
       { nombre: 'PHP', nivel: 40 },
@@ -37,9 +33,6 @@ const categorias = [
   {
     id: 'bases-de-datos',
     numero: 'III',
-    titulo: 'Bases de datos',
-    subtitulo: 'Guardar y consultar datos',
-    descripcion: 'Diseño de tablas y consultas para guardar la información de las aplicaciones.',
     skills: [
       { nombre: 'SQL', nivel: 60 },
       { nombre: 'MySQL', nivel: 55 },
@@ -48,13 +41,10 @@ const categorias = [
   {
     id: 'herramientas',
     numero: 'IV',
-    titulo: 'Herramientas',
-    subtitulo: 'Mi equipo de trabajo',
-    descripcion: 'Lo que uso cada día para programar, probar y publicar.',
     skills: [
       { nombre: 'VS Code', nivel: 80 },
       { nombre: 'Vite', nivel: 40 },
-      { nombre: 'Git y GitHub', nivel: 30 },
+      { nombre: 'Git & GitHub', nivel: 30 },
     ],
   },
 ]
@@ -67,11 +57,13 @@ function calcularRango(skills) {
 
 function Skills() {
   const navigate = useNavigate()
+  const { t } = useIdioma()
 
   // Qué categoría está seleccionada
   const [seleccionada, setSeleccionada] = useState(0)
 
   const categoria = categorias[seleccionada]
+  const textoCategoria = t.skills.categorias[categoria.id]
 
   // Controles de teclado de esta página
   useEffect(() => {
@@ -96,8 +88,8 @@ function Skills() {
   }, [seleccionada, navigate])
 
   const teclas = [
-    { tecla: '↑ ↓', texto: 'Categoría' },
-    { tecla: 'Esc', texto: 'Volver', alPulsar: () => navigate('/') },
+    { tecla: '↑ ↓', texto: t.teclas.categoria },
+    { tecla: 'Esc', texto: t.teclas.volver, alPulsar: () => navigate('/') },
   ]
 
   return (
@@ -112,7 +104,7 @@ function Skills() {
           playsInline
         />
 
-        <h1 className="titulo-seccion">Skills</h1>
+        <h1 className="titulo-seccion">{t.skills.titulo}</h1>
 
         {/* Lista de categorías, estilo Social Link con su RANK */}
         <ul className="rangos">
@@ -126,8 +118,8 @@ function Skills() {
               <span className="rango-numero">{item.numero}</span>
               <div className="rango-barra">
                 <div className="rango-textos">
-                  <span className="rango-titulo">{item.titulo}</span>
-                  <span className="rango-subtitulo">{item.subtitulo}</span>
+                  <span className="rango-titulo">{t.skills.categorias[item.id].titulo}</span>
+                  <span className="rango-subtitulo">{t.skills.categorias[item.id].subtitulo}</span>
                 </div>
                 <span className="rango-etiqueta">Rank</span>
                 <span className="rango-valor">{calcularRango(item.skills)}</span>
@@ -146,7 +138,7 @@ function Skills() {
             exit={{ opacity: 0, x: -40 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="panel-skills-cabecera">{categoria.titulo}</span>
+            <span className="panel-skills-cabecera">{textoCategoria.titulo}</span>
 
             {categoria.skills.map((skill, indice) => (
               <div key={skill.nombre} className="skill">
@@ -166,7 +158,7 @@ function Skills() {
               </div>
             ))}
 
-            <p className="panel-skills-descripcion">{categoria.descripcion}</p>
+            <p className="panel-skills-descripcion">{textoCategoria.descripcion}</p>
           </motion.section>
         </AnimatePresence>
 

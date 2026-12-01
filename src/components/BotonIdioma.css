@@ -1,0 +1,48 @@
+/* Botón de idioma: fijo arriba a la derecha, por encima de todo */
+.boton-idioma {
+  position: fixed;
+  top: 3vh;
+  right: 2vw;
+  z-index: 50;
+  display: flex;
+  background: rgba(5, 12, 40, 0.85);
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+  padding: 4px 14px;
+}
+
+/* Cada opción, ES y EN */
+.boton-idioma button {
+  padding: 4px 10px;
+  border: none;
+  background: none;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.boton-idioma button:hover {
+  color: var(--color-acento);
+}
+
+/* El idioma activo: fondo blanco y texto oscuro, como la selección del menú */
+.boton-idioma button.activo {
+  background: var(--color-texto);
+  color: var(--color-oscuro);
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 768px) {
+  .boton-idioma {
+    top: 2vh;
+    padding: 3px 10px;
+  }
+
+  .boton-idioma button {
+    font-size: 15px;
+    padding: 3px 8px;
+  }
+}

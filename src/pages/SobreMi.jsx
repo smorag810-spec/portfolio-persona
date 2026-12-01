@@ -10,48 +10,38 @@ import retrato2 from '../assets/mainm2.jpeg'
 import retrato3 from '../assets/mainf.jpeg'
 import Transicion from '../components/Transicion'
 import AyudaTeclas from '../components/AyudaTeclas'
+import { useIdioma } from '../idioma/contexto'
 import './Seccion.css'
 import './SobreMi.css'
 
-// Las tarjetas de "equipo". Cambia los textos por los tuyos cuando quieras
+// Las tarjetas de "equipo". Sus textos están en textos.js (sobreMi.tarjetas)
 const tarjetas = [
   {
     id: 'sobre-mi',
     rol: 'Leader',
     colorRol: '#ffd21f',
-    titulo: 'Sobre mí',
     imagen: personaje1,
     retrato: retrato1,
-    lineas: ['Samuel Mora Gómez', 'Desarrollador web en formación'],
-    detalle:
-      'Estudiante de 2.º de DAW en Madrid. Me encanta crear interfaces cuidadas y aprendo construyendo proyectos reales, como este portfolio.',
   },
   {
     id: 'formacion',
     rol: 'Party',
     colorRol: '#3ce2ff',
-    titulo: 'Formación',
     imagen: personaje2,
     retrato: retrato2,
-    lineas: ['Grado Superior en DAW', 'Madrid · Termino en 2027'],
-    detalle:
-      'Desarrollo de Aplicaciones Web: HTML, CSS, JavaScript, bases de datos y programación en servidor.',
   },
   {
     id: 'idiomas',
     rol: 'Party',
     colorRol: '#3ce2ff',
-    titulo: 'Idiomas',
     imagen: personaje3,
     retrato: retrato3,
-    lineas: ['Español · Nativo', 'Inglés · Nativo (B2 Cambridge)'],
-    detalle:
-      'Nací en Estados Unidos, así que hablo inglés y español desde pequeño.',
   },
 ]
 
 function SobreMi() {
   const navigate = useNavigate()
+  const { t } = useIdioma()
 
   // Qué tarjeta está seleccionada (0, 1 o 2)
   const [seleccionada, setSeleccionada] = useState(0)
@@ -60,6 +50,8 @@ function SobreMi() {
   const [revelado, setRevelado] = useState(false)
 
   const tarjeta = tarjetas[seleccionada]
+  // Textos de la tarjeta seleccionada en el idioma actual
+  const textoTarjeta = t.sobreMi.tarjetas[tarjeta.id]
 
   // Abre o cierra el panel
   function alternarPanel() {
@@ -107,9 +99,9 @@ function SobreMi() {
 
   // Teclas que se muestran abajo a la derecha
   const teclas = [
-    { tecla: '↑ ↓', texto: 'Seleccionar' },
-    { tecla: 'Enter', texto: revelado ? 'Ocultar' : 'Ver', alPulsar: alternarPanel },
-    { tecla: 'Esc', texto: 'Volver', alPulsar: volver },
+    { tecla: '↑ ↓', texto: t.teclas.seleccionar },
+    { tecla: 'Enter', texto: revelado ? t.teclas.ocultar : t.teclas.ver, alPulsar: alternarPanel },
+    { tecla: 'Esc', texto: t.teclas.volver, alPulsar: volver },
   ]
 
   return (
@@ -124,7 +116,7 @@ function SobreMi() {
           playsInline
         />
 
-        <h1 className="titulo-seccion">Sobre mí</h1>
+        <h1 className="titulo-seccion">{t.sobreMi.titulo}</h1>
 
         {/* Lista de tarjetas de equipo */}
         <ul className="tarjetas">
@@ -146,8 +138,8 @@ function SobreMi() {
                 <span className="tarjeta-rol">{item.rol}</span>
               </div>
               <div className="tarjeta-barra">
-                <span>{item.titulo}</span>
-                <span className="tarjeta-pista">Enter para ver</span>
+                <span>{t.sobreMi.tarjetas[item.id].titulo}</span>
+                <span className="tarjeta-pista">{t.sobreMi.pista}</span>
               </div>
             </li>
           ))}
@@ -192,11 +184,11 @@ function SobreMi() {
               exit={{ opacity: 0, x: 80 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="panel-etiqueta">{tarjeta.titulo}</span>
-              {tarjeta.lineas.map((linea) => (
+              <span className="panel-etiqueta">{textoTarjeta.titulo}</span>
+              {textoTarjeta.lineas.map((linea) => (
                 <p key={linea} className="panel-linea">{linea}</p>
               ))}
-              <p className="panel-detalle">{tarjeta.detalle}</p>
+              <p className="panel-detalle">{textoTarjeta.detalle}</p>
             </motion.section>
           )}
         </AnimatePresence>

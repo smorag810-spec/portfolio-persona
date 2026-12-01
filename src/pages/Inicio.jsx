@@ -4,15 +4,18 @@ import FondoVideo from '../components/FondoVideo'
 import Menu from '../components/Menu'
 import AyudaTeclas from '../components/AyudaTeclas'
 import Transicion from '../components/Transicion'
-
-// Teclas que se muestran abajo a la derecha en el menú
-const teclasMenu = [
-  { tecla: '↑ ↓', texto: 'Seleccionar' },
-  { tecla: 'Enter', texto: 'Confirmar' },
-]
+import { useIdioma } from '../idioma/contexto'
 
 // Pantalla principal: vídeo, tu nombre, el menú y la ayuda de teclas
 function Inicio() {
+  const { t } = useIdioma()
+
+  // Teclas que se muestran abajo a la derecha en el menú
+  const teclasMenu = [
+    { tecla: '↑ ↓', texto: t.teclas.seleccionar },
+    { tecla: 'Enter', texto: t.teclas.confirmar },
+  ]
+
   return (
     <Transicion tipo="bloques">
       <main className="app">

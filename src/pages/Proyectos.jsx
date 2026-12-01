@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import videoFondo from '../assets/proyectos.mp4'
 import Transicion from '../components/Transicion'
 import AyudaTeclas from '../components/AyudaTeclas'
+import { useIdioma } from '../idioma/contexto'
 import './Seccion.css'
 import './Proyectos.css'
 
@@ -11,9 +12,9 @@ import './Proyectos.css'
 const USUARIO_GITHUB = 'smorag810-spec'
 const URL_API = `https://api.github.com/users/${USUARIO_GITHUB}/repos?sort=updated&per_page=12`
 
-// Convierte una fecha de GitHub en algo legible: "26 nov 2026"
-function formatearFecha(fecha) {
-  return new Date(fecha).toLocaleDateString('es-ES', {
+// Convierte una fecha de GitHub en algo legible: "26 nov 2026" o "26 Nov 2026"
+function formatearFecha(fecha, formato) {
+  return new Date(fecha).toLocaleDateString(formato, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -22,6 +23,7 @@ function formatearFecha(fecha) {
 
 function Proyectos() {
   const navigate = useNavigate()
+  const { t } = useIdioma()
 
   // Los tres estados de cualquier petición a internet:
   const [proyectos, setProyectos] = useState([]) // los datos que llegan
@@ -92,9 +94,9 @@ function Proyectos() {
   }, [seleccionado, proyectos, navigate])
 
   const teclas = [
-    { tecla: '↑ ↓', texto: 'Seleccionar' },
-    { tecla: 'Enter', texto: 'Ver en GitHub' },
-    { tecla: 'Esc', texto: 'Volver', alPulsar: () => navigate('/') },
+    { tecla: '↑ ↓', texto: t.teclas.seleccionar },
+    { tecla: 'Enter', texto: t.teclas.verEnGithub },
+    { tecla: 'Esc', texto: t.teclas.volver, alPulsar: () => navigate('/') },
   ]
 
   return (
@@ -109,20 +111,20 @@ function Proyectos() {
           playsInline
         />
 
-        <h1 className="titulo-seccion titulo-contorno">Proyectos</h1>
+        <h1 className="titulo-seccion titulo-contorno">{t.proyectos.titulo}</h1>
 
         <section className="proyectos">
-          <span className="proyectos-cabecera">Side projects · GitHub</span>
+          <span className="proyectos-cabecera">{t.proyectos.cabecera}</span>
 
           {/* 1) Mientras esperamos la respuesta */}
-          {cargando && <p className="proyectos-aviso">Now loading...</p>}
+          {cargando && <p className="proyectos-aviso">{t.proyectos.cargando}</p>}
 
           {/* 2) Si algo ha fallado */}
           {error && (
             <p className="proyectos-aviso">
-              No se han podido cargar los proyectos. Puedes verlos en{' '}
+              {t.proyectos.error}{' '}
               <a href={`https://github.com/${USUARIO_GITHUB}`} target="_blank" rel="noreferrer">
-                mi GitHub
+                {t.proyectos.miGithub}
               </a>
               .
             </p>
@@ -137,7 +139,7 @@ function Proyectos() {
                 <li
                   key={proyecto.id}
                   className={esActivo ? 'proyecto activo' : 'proyecto'}
-                                    onPointerEnter={(evento) => {
+                  onPointerEnter={(evento) => {
                     if (evento.pointerType === 'mouse') {
                       setSeleccionado(indice)
                     }
@@ -169,9 +171,9 @@ function Proyectos() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        <p>{proyecto.description || 'Sin descripción todavía.'}</p>
+                        <p>{proyecto.description || t.proyectos.sinDescripcion}</p>
                         <p className="proyecto-meta">
-                          Actualizado el {formatearFecha(proyecto.updated_at)} · ★{' '}
+                          {t.proyectos.actualizado} {formatearFecha(proyecto.updated_at, t.proyectos.formatoFecha)} · ★{' '}
                           {proyecto.stargazers_count}
                           {proyecto.homepage && (
                             <>
@@ -182,7 +184,7 @@ function Proyectos() {
                                 rel="noreferrer"
                                 onClick={(evento) => evento.stopPropagation()}
                               >
-                                Ver la web
+                                {t.proyectos.verWeb}
                               </a>
                             </>
                           )}

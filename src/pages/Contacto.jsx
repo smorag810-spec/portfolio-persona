@@ -8,10 +8,12 @@ import personaje3 from '../assets/char3.png'
 import VideoBucle from '../components/VideoBucle'
 import Transicion from '../components/Transicion'
 import AyudaTeclas from '../components/AyudaTeclas'
+import { useIdioma } from '../idioma/contexto'
 import './Seccion.css'
 import './Contacto.css'
 
-// Los canales de contacto, como miembros del equipo
+// Los canales de contacto, como miembros del equipo.
+// El texto de cada botón ("Ver mi código"...) está en textos.js (contacto.acciones)
 const canales = [
   {
     id: 'github',
@@ -22,7 +24,6 @@ const canales = [
     usuario: 'smorag810-spec',
     enlace: 'https://github.com/smorag810-spec',
     textoEnlace: 'github.com/smorag810-spec',
-    accion: 'Ver mi código',
   },
   {
     id: 'linkedin',
@@ -33,7 +34,6 @@ const canales = [
     usuario: 'samuelmorag',
     enlace: 'https://www.linkedin.com/in/samuelmorag',
     textoEnlace: 'linkedin.com/in/samuelmorag',
-    accion: 'Conectar conmigo',
   },
   {
     id: 'email',
@@ -44,7 +44,6 @@ const canales = [
     usuario: 'samuelmorag81',
     enlace: 'mailto:samuelmorag81@gmail.com',
     textoEnlace: 'samuelmorag81@gmail.com',
-    accion: 'Escribirme un correo',
   },
 ]
 
@@ -59,6 +58,7 @@ function abrirCanal(canal) {
 
 function Contacto() {
   const navigate = useNavigate()
+  const { t } = useIdioma()
 
   // Qué canal está seleccionado
   const [seleccionado, setSeleccionado] = useState(0)
@@ -116,23 +116,23 @@ function Contacto() {
   }, [seleccionado, navigate])
 
   const teclas = [
-    { tecla: '↑ ↓', texto: 'Seleccionar' },
-    { tecla: 'Enter', texto: 'Abrir', alPulsar: () => abrirCanal(canal) },
-    { tecla: 'C', texto: 'Copiar', alPulsar: () => copiar(canal.textoEnlace) },
-    { tecla: 'Esc', texto: 'Volver', alPulsar: () => navigate('/') },
+    { tecla: '↑ ↓', texto: t.teclas.seleccionar },
+    { tecla: 'Enter', texto: t.teclas.abrir, alPulsar: () => abrirCanal(canal) },
+    { tecla: 'C', texto: t.teclas.copiar, alPulsar: () => copiar(canal.textoEnlace) },
+    { tecla: 'Esc', texto: t.teclas.volver, alPulsar: () => navigate('/') },
   ]
 
   return (
     <Transicion tipo="caida">
       <main className="app">
-      <VideoBucle src={videoFondo} />
+        <VideoBucle src={videoFondo} />
 
-        <h1 className="titulo-seccion titulo-contacto">Contacto</h1>
+        <h1 className="titulo-seccion titulo-contacto">{t.contacto.titulo}</h1>
 
         {/* Lo que buscas, bien visible para quien te quiera contratar */}
         <p className="disponible">
           <span className="disponible-punto" />
-          Disponible para prácticas y primer empleo como desarrollador web
+          {t.contacto.disponible}
         </p>
 
         {/* Lista de canales, como tarjetas de equipo */}
@@ -142,7 +142,7 @@ function Contacto() {
               key={item.id}
               className={indice === seleccionado ? 'canal activo' : 'canal'}
               style={{ '--color-rol': item.colorRol }}
-                            onPointerEnter={(evento) => {
+              onPointerEnter={(evento) => {
                 if (evento.pointerType === 'mouse') {
                   setSeleccionado(indice)
                 }
@@ -183,18 +183,18 @@ function Contacto() {
             <span className="ficha-cabecera">{canal.nombre}</span>
 
             <dl className="ficha-datos">
-              <dt>Usuario</dt>
+              <dt>{t.contacto.usuario}</dt>
               <dd>{canal.usuario}</dd>
-              <dt>Enlace</dt>
+              <dt>{t.contacto.enlace}</dt>
               <dd>{canal.textoEnlace}</dd>
             </dl>
 
             <div className="ficha-botones">
               <button type="button" className="ficha-boton principal" onClick={() => abrirCanal(canal)}>
-                {canal.accion}
+                {t.contacto.acciones[canal.id]}
               </button>
               <button type="button" className="ficha-boton" onClick={() => copiar(canal.textoEnlace)}>
-                {copiado ? '¡Copiado!' : 'Copiar'}
+                {copiado ? t.contacto.copiado : t.contacto.copiar}
               </button>
             </div>
           </motion.section>

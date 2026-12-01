@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useIdioma } from '../idioma/contexto'
 import './Menu.css'
 
 // Lista de opciones del menú.
 // Cada una tiene su tamaño (en px) y sus inclinaciones (en grados)
-// para el efecto "cascada" de Persona 3.
+// para el efecto "cascada" de Persona 3. El texto de cada una está en textos.js
 const opciones = [
-  { id: 'sobre-mi', texto: 'Sobre mí', tamano: 92, inclinacionX: -6, inclinacionY: 8, sangria: 0 },
-  { id: 'skills', texto: 'Skills', tamano: 74, inclinacionX: -10, inclinacionY: -8, sangria: 40 },
-  { id: 'proyectos', texto: 'Proyectos', tamano: 82, inclinacionX: -3, inclinacionY: -4, sangria: 16 },
-  { id: 'contacto', texto: 'Contacto', tamano: 70, inclinacionX: -5, inclinacionY: 6, sangria: 48 },
+  { id: 'sobre-mi', tamano: 92, inclinacionX: -6, inclinacionY: 8, sangria: 0 },
+  { id: 'skills', tamano: 74, inclinacionX: -10, inclinacionY: -8, sangria: 40 },
+  { id: 'proyectos', tamano: 82, inclinacionX: -3, inclinacionY: -4, sangria: 16 },
+  { id: 'contacto', tamano: 70, inclinacionX: -5, inclinacionY: 6, sangria: 48 },
 ]
 
 function Menu() {
@@ -18,6 +19,9 @@ function Menu() {
 
   // Función de React Router para cambiar de página
   const navigate = useNavigate()
+
+  // Los textos en el idioma actual
+  const { t } = useIdioma()
 
   // Al tocar o hacer clic: la cuña salta a esa opción y, tras un instante, entramos.
   // Así en el móvil también se ve la animación antes de cambiar de página
@@ -91,8 +95,8 @@ function Menu() {
               >
                 <span className="cuna-sombra" />
                 <span className="cuna" />
-                <span className="texto-base">{opcion.texto}</span>
-                <span className="texto-rojo" aria-hidden="true">{opcion.texto}</span>
+                <span className="texto-base">{t.menu[opcion.id]}</span>
+                <span className="texto-rojo" aria-hidden="true">{t.menu[opcion.id]}</span>
               </div>
             </li>
           )
