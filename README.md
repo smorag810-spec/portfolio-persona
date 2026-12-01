@@ -1,16 +1,55 @@
-# React + Vite
+# Portfolio · Samuel Mora Gómez
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio personal inspirado en los menús de **Persona 3 Reload**, hecho con React mientras aprendía el framework.
 
-Currently, two official plugins are available:
+🔗 **Web:** https://smorag810-spec.github.io/portfolio-persona/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Características
 
-## React Compiler
+- **Menú estilo Persona 3** con selección en cuña, animaciones y navegación con teclado (↑ ↓ Enter Esc).
+- **Vídeos de fondo** con bucle sin cortes y **transiciones** distintas para cada sección.
+- **Sobre mí:** tarjetas de "equipo" que se revelan con un panel animado.
+- **Skills:** categorías con RANK calculado a partir de mis niveles.
+- **Proyectos:** se cargan **automáticamente desde la API de GitHub**.
+- **Contacto:** enlaces directos y botón para copiar al portapapeles.
+- **Adaptado a móvil** y a pantallas táctiles.
+- **Publicación automática** en GitHub Pages con GitHub Actions en cada `git push`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tecnologías
 
-## Expanding the ESLint configuration
+- [React](https://react.dev/) y [Vite](https://vite.dev/)
+- [React Router](https://reactrouter.com/) para las páginas
+- [Motion](https://motion.dev/) para las transiciones
+- CSS propio: `clip-path`, `@keyframes`, variables CSS, Grid, Flexbox y media queries
+- GitHub Actions + GitHub Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 💻 Cómo ejecutarlo en local
+
+Necesitas [Node.js](https://nodejs.org/) (versión LTS).
+
+```bash
+git clone https://github.com/smorag810-spec/portfolio-persona.git
+cd portfolio-persona
+npm install
+npm run dev
+```
+
+Abre `http://localhost:5173/portfolio-persona/` en el navegador.
+
+## 📁 Estructura
+
+```text
+src/
+├── components/   Piezas reutilizables: menú, vídeos de fondo, transiciones...
+├── pages/        Una página por sección: Inicio, SobreMi, Skills, Proyectos, Contacto
+└── assets/       Vídeos e imágenes
+```
+
+## ⚠️ Aviso
+
+Proyecto personal y sin ánimo de lucro, hecho por un fan con fines de aprendizaje. *Persona* es una marca de Atlus / SEGA. Los vídeos y las ilustraciones proceden de proyectos de la comunidad ([MdHussain121/Persona3_themed_website](https://github.com/MdHussain121/Persona3_themed_website) y [mikedimeji/persona-portfolio](https://github.com/mikedimeji/persona-portfolio)). El código de esta web es propio.
+
+## 📬 Contacto
+
+- GitHub: [smorag810-spec](https://github.com/smorag810-spec)
+- LinkedIn: [samuelmorag](https://www.linkedin.com/in/samuelmorag)
