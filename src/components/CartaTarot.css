@@ -1,0 +1,89 @@
+/* Contenedor de la carta: le da profundidad 3D al giro */
+.carta-escena {
+  position: relative;
+  flex-shrink: 0;
+  width: 112px;
+  perspective: 800px;
+}
+
+/* La carta: con el resplandor azul de las cartas de Persona */
+.carta-giro {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.carta-flotar {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  animation: resplandor 2.4s ease-in-out infinite;
+}
+
+.carta-imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Resplandor que "respira" */
+@keyframes resplandor {
+  0%,
+  100% {
+    box-shadow: 0 0 12px 2px rgba(60, 226, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 26px 8px rgba(60, 226, 255, 0.8);
+  }
+}
+
+/* Franja de luz inclinada que cruza la carta cada pocos segundos */
+.carta-brillo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 65%
+  );
+  translate: -120% 0;
+  animation: brillo-carta 3.5s ease-in-out 1.2s infinite;
+}
+
+@keyframes brillo-carta {
+  0% {
+    translate: -120% 0;
+  }
+  35%,
+  100% {
+    translate: 120% 0;
+  }
+}
+
+/* Onda circular de luz al aparecer */
+.carta-onda {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 110px;
+  height: 110px;
+  margin: -55px 0 0 -55px;
+  border: 3px solid var(--color-acento);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Si el usuario pide menos movimiento, la carta se queda quieta */
+@media (prefers-reduced-motion: reduce) {
+  .carta-flotar,
+  .carta-brillo {
+    animation: none;
+  }
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 768px) {
+  .carta-escena {
+    width: 74px;
+  }
+}

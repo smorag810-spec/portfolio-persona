@@ -37,3 +37,10 @@
     text-shadow: 4px 4px 0 var(--color-fondo);
   }
 }
+
+/* ===== Móviles muy estrechos (como el iPhone SE): título más pequeño para que no choque con ES / EN ===== */
+@media (max-width: 360px) {
+  .titulo-seccion {
+    font-size: 2.8rem;
+  }
+}

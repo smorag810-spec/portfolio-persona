@@ -88,7 +88,7 @@
   rotate: -14deg;
 }
 
-/* Barra con el nombre del canal y el enlace */
+/* Barra con el nombre del canal y el usuario */
 .canal-barra {
   flex: 1;
   display: flex;
@@ -205,8 +205,33 @@
   background: var(--color-acento);
 }
 
+/* El botón "Descargar" es un enlace <a>: le quitamos el subrayado */
+a.ficha-boton {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* ===== Ficha del CV: la carta a la izquierda y el texto con los botones a la derecha ===== */
+.ficha-cv {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.ficha-cv-texto {
+  margin-bottom: 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-texto);
+}
+
 /* ===== Móvil ===== */
 @media (max-width: 768px) {
+  /* Vídeo: el personaje está abajo a la derecha */
+  .video-bucle video {
+    object-position: 85% center;
+  }
+
   .disponible {
     top: 18vh;
     right: 3vw;
@@ -215,12 +240,12 @@
 
   .canales {
     top: 29vh;
-    gap: 8px;
+    gap: 6px;
   }
 
   .canal {
     width: 94vw;
-    height: 60px;
+    height: 52px;
   }
 
   .canal.activo {
@@ -239,10 +264,10 @@
     font-size: 22px;
   }
 
-  /* La ficha, abajo y a lo ancho */
+  /* La ficha, justo debajo de la lista (4 tarjetas de 52px + huecos) y pegada a la derecha */
   .ficha {
-    top: auto;
-    bottom: 9vh;
+    top: calc(29vh + 236px);
+    bottom: auto;
     left: 3vw;
     right: 0;
     width: auto;
@@ -261,8 +286,56 @@
   .ficha-boton {
     font-size: 14px;
   }
-  /* Vídeo: el personaje está abajo a la derecha */
-  .video-bucle video {
-    object-position: 85% center;
+}
+
+/* ===== Móviles bajitos (como el iPhone SE): todo más compacto para que quepa ===== */
+@media (max-width: 768px) and (max-height: 700px) {
+  .disponible {
+    top: 16vh;
+    font-size: 12px;
+  }
+
+  .canales {
+    top: 25vh;
+    gap: 4px;
+  }
+
+  .canal {
+    height: 44px;
+  }
+
+  .canal-rol {
+    font-size: 20px;
+  }
+
+  .canal-nombre {
+    font-size: 19px;
+  }
+
+  .canal-usuario {
+    font-size: 11px;
+  }
+
+  /* 4 tarjetas de 44px + huecos */
+  .ficha {
+    top: calc(25vh + 196px);
+    padding: 12px 14px 14px;
+  }
+
+  .ficha-cabecera {
+    margin-bottom: 10px;
+  }
+
+  .ficha-datos {
+    margin-bottom: 10px;
+  }
+
+  .ficha-cv-texto {
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .ficha-boton {
+    padding: 6px 14px;
   }
 }

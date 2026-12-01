@@ -46,8 +46,8 @@ const textos = {
         },
         idiomas: {
           titulo: 'Idiomas',
-          lineas: ['Español · Nativo', 'Inglés · Nativo (B2 Cambridge)'],
-          detalle: 'Nací en Estados Unidos, así que hablo inglés y español desde pequeño.',
+          lineas: ['Español · Nativo', 'Inglés · Nivel B2'],
+          detalle: 'Nací en Estados Unidos y tengo un nivel B2 de inglés.',
         },
       },
     },
@@ -102,7 +102,10 @@ const textos = {
         github: 'Ver mi código',
         linkedin: 'Conectar conmigo',
         email: 'Escribirme un correo',
+        cv: 'Ver CV',
       },
+      cvTexto: 'Mi currículum en PDF, de una página.',
+      descargar: 'Descargar',
     },
   },
 
@@ -146,8 +149,8 @@ const textos = {
         },
         idiomas: {
           titulo: 'Languages',
-          lineas: ['Spanish · Native', 'English · Native (Cambridge B2)'],
-          detalle: 'I was born in the United States, so I have spoken English and Spanish since I was a child.',
+          Slineas: ['Spanish · Native', 'English · B2 level'],
+          detalle: 'I was born in the United States and I have a B2 level of English.',
         },
       },
     },
@@ -201,7 +204,10 @@ const textos = {
         github: 'See my code',
         linkedin: 'Connect with me',
         email: 'Send me an email',
+        cv: 'View résumé',
       },
+      cvTexto: 'My one-page résumé as a PDF (in Spanish).',
+      descargar: 'Download',
     },
   },
 }

@@ -5,7 +5,10 @@ import videoFondo from '../assets/contacto.mp4'
 import personaje1 from '../assets/char1.png'
 import personaje2 from '../assets/char2.png'
 import personaje3 from '../assets/char3.png'
+import carta from '../assets/carta.jpg'
+import cvPdf from '../assets/CV_Samuel_Mora_Gomez_portfolio.pdf'
 import VideoBucle from '../components/VideoBucle'
+import CartaTarot from '../components/CartaTarot'
 import Transicion from '../components/Transicion'
 import AyudaTeclas from '../components/AyudaTeclas'
 import { useIdioma } from '../idioma/contexto'
@@ -45,7 +48,26 @@ const canales = [
     enlace: 'mailto:samuelmorag81@gmail.com',
     textoEnlace: 'samuelmorag81@gmail.com',
   },
+  {
+    id: 'cv',
+    rol: 'Arcana',
+    colorRol: '#c7a6ff',
+    nombre: 'CV',
+    imagen: carta,
+    usuario: 'PDF',
+    enlace: cvPdf,
+    textoEnlace: 'CV_Samuel_Mora_Gomez.pdf',
+  },
 ]
+
+// Lo que se copia al portapapeles: el enlace o el correo.
+// Para el CV, la dirección completa del PDF (cvPdf es solo la parte final)
+function textoACopiar(canal) {
+  if (canal.id === 'cv') {
+    return new URL(canal.enlace, window.location.href).href
+  }
+  return canal.textoEnlace
+}
 
 // Abre el canal: el correo con el programa de email, y el resto en una pestaña nueva
 function abrirCanal(canal) {
@@ -98,7 +120,7 @@ function Contacto() {
 
       if (evento.key === 'c' || evento.key === 'C') {
         try {
-          await navigator.clipboard.writeText(canales[seleccionado].textoEnlace)
+          await navigator.clipboard.writeText(textoACopiar(canales[seleccionado]))
           setCopiado(true)
           setTimeout(() => setCopiado(false), 1500)
         } catch {
@@ -118,7 +140,7 @@ function Contacto() {
   const teclas = [
     { tecla: '↑ ↓', texto: t.teclas.seleccionar },
     { tecla: 'Enter', texto: t.teclas.abrir, alPulsar: () => abrirCanal(canal) },
-    { tecla: 'C', texto: t.teclas.copiar, alPulsar: () => copiar(canal.textoEnlace) },
+    { tecla: 'C', texto: t.teclas.copiar, alPulsar: () => copiar(textoACopiar(canal)) },
     { tecla: 'Esc', texto: t.teclas.volver, alPulsar: () => navigate('/') },
   ]
 
@@ -182,21 +204,42 @@ function Contacto() {
           >
             <span className="ficha-cabecera">{canal.nombre}</span>
 
-            <dl className="ficha-datos">
-              <dt>{t.contacto.usuario}</dt>
-              <dd>{canal.usuario}</dd>
-              <dt>{t.contacto.enlace}</dt>
-              <dd>{canal.textoEnlace}</dd>
-            </dl>
+            {canal.id === 'cv' ? (
+              // Ficha especial del CV: la carta del tarot y los botones del PDF
+              <div className="ficha-cv">
+                <CartaTarot />
+                <div>
+                  <p className="ficha-cv-texto">{t.contacto.cvTexto}</p>
+                  <div className="ficha-botones">
+                    <button type="button" className="ficha-boton principal" onClick={() => abrirCanal(canal)}>
+                      {t.contacto.acciones.cv}
+                    </button>
+                    {/* "download" hace que el navegador lo descargue en vez de abrirlo */}
+                    <a className="ficha-boton" href={canal.enlace} download={canal.textoEnlace}>
+                      {t.contacto.descargar}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <>
+                <dl className="ficha-datos">
+                  <dt>{t.contacto.usuario}</dt>
+                  <dd>{canal.usuario}</dd>
+                  <dt>{t.contacto.enlace}</dt>
+                  <dd>{canal.textoEnlace}</dd>
+                </dl>
 
-            <div className="ficha-botones">
-              <button type="button" className="ficha-boton principal" onClick={() => abrirCanal(canal)}>
-                {t.contacto.acciones[canal.id]}
-              </button>
-              <button type="button" className="ficha-boton" onClick={() => copiar(canal.textoEnlace)}>
-                {copiado ? t.contacto.copiado : t.contacto.copiar}
-              </button>
-            </div>
+                <div className="ficha-botones">
+                  <button type="button" className="ficha-boton principal" onClick={() => abrirCanal(canal)}>
+                    {t.contacto.acciones[canal.id]}
+                  </button>
+                  <button type="button" className="ficha-boton" onClick={() => copiar(textoACopiar(canal))}>
+                    {copiado ? t.contacto.copiado : t.contacto.copiar}
+                  </button>
+                </div>
+              </>
+            )}
           </motion.section>
         </AnimatePresence>
 
