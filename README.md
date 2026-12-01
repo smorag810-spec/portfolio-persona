@@ -39,19 +39,6 @@ Personal portfolio inspired by the **Persona 3 Reload** menus, built with React 
 - Custom CSS: `clip-path`, `@keyframes`, CSS variables, Grid, Flexbox and media queries
 - GitHub Actions + GitHub Pages
 
-## 💻 Run it locally
-
-You need [Node.js](https://nodejs.org/) (LTS version).
-
-```bash
-git clone https://github.com/smorag810-spec/portfolio-persona.git
-cd portfolio-persona
-npm install
-npm run dev
-```
-
-Then open `http://localhost:5173/portfolio-persona/` in your browser.
-
 ## 📁 Project structure
 
 ```text
