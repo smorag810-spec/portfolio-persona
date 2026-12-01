@@ -106,6 +106,8 @@ const textos = {
       },
       cvTexto: 'Mi currículum en PDF, de una página.',
       descargar: 'Descargar',
+      cerrar: 'Cerrar',
+      cvTitulo: 'Currículum de Samuel Mora Gómez',
     },
   },
 
@@ -207,7 +209,11 @@ const textos = {
         cv: 'View résumé',
       },
       cvTexto: 'My one-page résumé as a PDF (in Spanish).',
+      cv: 'View CV',
+      cvTexto: 'My one-page CV as a PDF (in Spanish).',
       descargar: 'Download',
+      cerrar: 'Close',
+      cvTitulo: "Samuel Mora Gómez's CV",
     },
   },
 }

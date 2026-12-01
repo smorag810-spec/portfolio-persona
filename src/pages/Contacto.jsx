@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import videoFondo from '../assets/contacto.mp4'
@@ -9,6 +9,7 @@ import carta from '../assets/carta.jpg'
 import cvPdf from '../assets/CV_Samuel_Mora_Gomez_portfolio.pdf'
 import VideoBucle from '../components/VideoBucle'
 import CartaTarot from '../components/CartaTarot'
+import VisorCV from '../components/VisorCV'
 import Transicion from '../components/Transicion'
 import AyudaTeclas from '../components/AyudaTeclas'
 import { useIdioma } from '../idioma/contexto'
@@ -69,6 +70,11 @@ function textoACopiar(canal) {
   return canal.textoEnlace
 }
 
+// Posición y tamaño en pantalla de la carta pequeña (dentro del contenedor que le pasemos)
+function posicionCarta(contenedor) {
+  return contenedor.querySelector('.carta-imagen').getBoundingClientRect()
+}
+
 // Abre el canal: el correo con el programa de email, y el resto en una pestaña nueva
 function abrirCanal(canal) {
   if (canal.enlace.startsWith('mailto:')) {
@@ -90,6 +96,32 @@ function Contacto() {
 
   const canal = canales[seleccionado]
 
+  // Visor del CV: null si está cerrado; si está abierto, guarda desde dónde sale la carta
+  const [origenCarta, setOrigenCarta] = useState(null)
+  const cvAbierto = origenCarta !== null
+
+  // ¿La carta está "fuera", volando por la pantalla? Sigue en true hasta que
+  // termina de volver a su sitio, para que no se vean dos cartas a la vez
+  const [cartaFuera, setCartaFuera] = useState(false)
+
+  // "Gancho" a la carta pequeña, para saber dónde está en la pantalla
+  const cartaPequena = useRef(null)
+
+  // Abre el visor: mide dónde está la carta pequeña y la "lanza" desde ahí
+  function abrirCv() {
+    setCartaFuera(true)
+    setOrigenCarta(posicionCarta(cartaPequena.current))
+  }
+
+  // El CV se abre en el visor; los demás canales, como siempre
+  function abrir(item) {
+    if (item.id === 'cv') {
+      abrirCv()
+    } else {
+      abrirCanal(item)
+    }
+  }
+
   // Copia el texto del canal (la dirección o el enlace) al portapapeles
   async function copiar(texto) {
     try {
@@ -104,6 +136,14 @@ function Contacto() {
   // Controles de teclado de esta página
   useEffect(() => {
     async function alPulsarTecla(evento) {
+      // Con el visor del CV abierto, solo funciona Escape (para cerrarlo)
+      if (cvAbierto) {
+        if (evento.key === 'Escape') {
+          setOrigenCarta(null)
+        }
+        return
+      }
+
       if (evento.key === 'ArrowDown') {
         evento.preventDefault()
         setSeleccionado((seleccionado + 1) % canales.length)
@@ -115,7 +155,13 @@ function Contacto() {
       }
 
       if (evento.key === 'Enter') {
-        abrirCanal(canales[seleccionado])
+        if (canales[seleccionado].id === 'cv') {
+          // Igual que pulsar "Ver CV"
+          setCartaFuera(true)
+          setOrigenCarta(posicionCarta(cartaPequena.current))
+        } else {
+          abrirCanal(canales[seleccionado])
+        }
       }
 
       if (evento.key === 'c' || evento.key === 'C') {
@@ -135,11 +181,11 @@ function Contacto() {
 
     window.addEventListener('keydown', alPulsarTecla)
     return () => window.removeEventListener('keydown', alPulsarTecla)
-  }, [seleccionado, navigate])
+  }, [seleccionado, navigate, cvAbierto])
 
   const teclas = [
     { tecla: '↑ ↓', texto: t.teclas.seleccionar },
-    { tecla: 'Enter', texto: t.teclas.abrir, alPulsar: () => abrirCanal(canal) },
+    { tecla: 'Enter', texto: t.teclas.abrir, alPulsar: () => abrir(canal) },
     { tecla: 'C', texto: t.teclas.copiar, alPulsar: () => copiar(textoACopiar(canal)) },
     { tecla: 'Esc', texto: t.teclas.volver, alPulsar: () => navigate('/') },
   ]
@@ -172,7 +218,7 @@ function Contacto() {
               // Primer toque: seleccionar. Segundo toque (o clic, que ya viene seleccionado): abrir
               onClick={() => {
                 if (indice === seleccionado) {
-                  abrirCanal(item)
+                  abrir(item)
                 } else {
                   setSeleccionado(indice)
                 }
@@ -207,11 +253,14 @@ function Contacto() {
             {canal.id === 'cv' ? (
               // Ficha especial del CV: la carta del tarot y los botones del PDF
               <div className="ficha-cv">
-                <CartaTarot />
+                {/* Mientras el visor está abierto, la carta pequeña se esconde: ¡ha "salido volando"! */}
+                <div ref={cartaPequena} style={{ visibility: cartaFuera ? 'hidden' : 'visible' }}>
+                  <CartaTarot />
+                </div>
                 <div>
                   <p className="ficha-cv-texto">{t.contacto.cvTexto}</p>
                   <div className="ficha-botones">
-                    <button type="button" className="ficha-boton principal" onClick={() => abrirCanal(canal)}>
+                    <button type="button" className="ficha-boton principal" onClick={abrirCv}>
                       {t.contacto.acciones.cv}
                     </button>
                     {/* "download" hace que el navegador lo descargue en vez de abrirlo */}
@@ -244,6 +293,22 @@ function Contacto() {
         </AnimatePresence>
 
         <AyudaTeclas teclas={teclas} />
+
+        {/* El visor del CV, con su animación de entrada y de salida */}
+        <AnimatePresence onExitComplete={() => setCartaFuera(false)}>
+          {cvAbierto && (
+            <VisorCV
+              origen={origenCarta}
+              pdf={cvPdf}
+              textos={{
+                titulo: t.contacto.cvTitulo,
+                descargar: t.contacto.descargar,
+                cerrar: t.contacto.cerrar,
+              }}
+              alCerrar={() => setOrigenCarta(null)}
+            />
+          )}
+        </AnimatePresence>
       </main>
     </Transicion>
   )
