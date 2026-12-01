@@ -4,6 +4,23 @@ Portfolio personal inspirado en los menús de **Persona 3 Reload**, hecho con Re
 
 🔗 **Web:** https://smorag810-spec.github.io/portfolio-persona/
 
+
+![Menú principal](docs/capturas/menu.jpg)
+
+## 📸 Capturas
+
+| Sobre mí | Skills |
+|---|---|
+| ![Sobre mí](docs/capturas/sobre-mi.jpg) | ![Skills](docs/capturas/skills.jpg) |
+
+| Proyectos | Contacto |
+|---|---|
+| ![Proyectos](docs/capturas/proyectos.jpg) | ![Contacto](docs/capturas/contacto.jpg) |
+
+**Versión móvil**
+
+![Versión móvil](docs/capturas/movil.jpg)
+
 ## ✨ Características
 
 - **Menú estilo Persona 3** con selección en cuña, animaciones y navegación con teclado (↑ ↓ Enter Esc).
