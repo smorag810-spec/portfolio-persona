@@ -261,4 +261,8 @@
   .ficha-boton {
     font-size: 14px;
   }
+  /* Vídeo: el personaje está abajo a la derecha */
+  .video-bucle video {
+    object-position: 98% center;
+  }
 }

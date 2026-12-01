@@ -38,4 +38,8 @@
     left: 4vw;
     transform: rotate(8deg);
   }
+  /* Vídeo del menú: enseñamos la parte izquierda, donde está el personaje */
+  .fondo-video .video {
+    object-position: 5% center;
+  }
 }

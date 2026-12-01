@@ -137,10 +137,16 @@
 
 /* ===== Móvil: pantallas de 768px o menos ===== */
 @media (max-width: 768px) {
-  /* El menú baja a la parte inferior y se hace más pequeño */
+  /* Sombra más oscura: en el móvil el menú queda encima de zonas blancas del vídeo */
+  .menu-opcion .texto-base {
+    text-shadow: 3px 3px 0 var(--color-fondo);
+  }
+
+  /* En el móvil, el menú va arriba (debajo de tu nombre) y más pequeño,
+     para dejar a la vista al personaje, que está en la parte de abajo */
   .menu {
-    top: auto;
-    bottom: 12vh;
+    top: 24vh;
+    bottom: auto;
     right: auto;
     left: 2vw;
     transform: none;

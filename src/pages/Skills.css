@@ -255,5 +255,9 @@
   /* No cabe todo: en el móvil quitamos la frase de descripción */
   .panel-skills-descripcion {
     display: none;
+  /* Vídeo: el personaje está a la derecha */
+  .video-seccion {
+    object-position: 92% center;
+  }
   }
 }

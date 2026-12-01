@@ -168,4 +168,8 @@
     padding: 0 16px 0 44px;
     font-size: 14px;
   }
+  /* Vídeo: el personaje está un poco a la derecha del centro */
+  .video-seccion {
+    object-position: 57% center;
+  } 
 }

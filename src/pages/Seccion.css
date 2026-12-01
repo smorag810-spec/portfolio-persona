@@ -33,5 +33,7 @@
   .titulo-seccion {
     top: 5vh;
     font-size: 3.4rem;
+    /* Sombra sólida para que el título se lea sobre cualquier parte del vídeo */
+    text-shadow: 4px 4px 0 var(--color-fondo);
   }
 }
