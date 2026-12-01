@@ -244,7 +244,7 @@
     top: auto;
     bottom: 9vh;
     left: 3vw;
-    right: 3vw;
+    right: 0;
     width: auto;
     padding: 16px 18px 18px;
   }
@@ -263,6 +263,6 @@
   }
   /* Vídeo: el personaje está abajo a la derecha */
   .video-bucle video {
-    object-position: 98% center;
+    object-position: 85% center;
   }
 }

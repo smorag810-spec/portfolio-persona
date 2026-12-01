@@ -108,7 +108,7 @@ function SobreMi() {
     <Transicion tipo="franjas">
       <main className="app">
         <video
-          className="video-seccion"
+          className="video-seccion video-sobre-mi"
           src={videoFondo}
           autoPlay
           loop

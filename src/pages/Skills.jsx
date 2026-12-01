@@ -59,27 +59,39 @@ function Skills() {
   const navigate = useNavigate()
   const { t } = useIdioma()
 
-  // Qué categoría está seleccionada
-  const [seleccionada, setSeleccionada] = useState(0)
+  // Qué categoría está seleccionada. Empieza en null (ninguna),
+  // así al entrar se ve el vídeo y no hay ningún panel abierto
+  const [seleccionada, setSeleccionada] = useState(null)
 
-  const categoria = categorias[seleccionada]
-  const textoCategoria = t.skills.categorias[categoria.id]
+  // Si no hay ninguna seleccionada, "categoria" vale null
+  const categoria = seleccionada === null ? null : categorias[seleccionada]
 
   // Controles de teclado de esta página
   useEffect(() => {
     function alPulsarTecla(evento) {
       if (evento.key === 'ArrowDown') {
         evento.preventDefault()
-        setSeleccionada((seleccionada + 1) % categorias.length)
+        // Si no hay ninguna, empieza por la primera
+        setSeleccionada(seleccionada === null ? 0 : (seleccionada + 1) % categorias.length)
       }
 
       if (evento.key === 'ArrowUp') {
         evento.preventDefault()
-        setSeleccionada((seleccionada - 1 + categorias.length) % categorias.length)
+        // Si no hay ninguna, empieza por la última
+        setSeleccionada(
+          seleccionada === null
+            ? categorias.length - 1
+            : (seleccionada - 1 + categorias.length) % categorias.length
+        )
       }
 
       if (evento.key === 'Escape') {
-        navigate('/')
+        // Si hay un panel abierto, lo cierra; si no, vuelve al menú
+        if (seleccionada !== null) {
+          setSeleccionada(null)
+        } else {
+          navigate('/')
+        }
       }
     }
 
@@ -89,14 +101,18 @@ function Skills() {
 
   const teclas = [
     { tecla: '↑ ↓', texto: t.teclas.categoria },
-    { tecla: 'Esc', texto: t.teclas.volver, alPulsar: () => navigate('/') },
+      {
+      tecla: 'Esc',
+      texto: t.teclas.volver,
+      alPulsar: () => (seleccionada !== null ? setSeleccionada(null) : navigate('/')),
+    },
   ]
 
   return (
     <Transicion tipo="tarjetas">
       <main className="app">
         <video
-          className="video-seccion"
+          className="video-seccion video-skills"
           src={videoFondo}
           autoPlay
           loop
@@ -112,7 +128,11 @@ function Skills() {
             <li
               key={item.id}
               className={indice === seleccionada ? 'rango activa' : 'rango'}
-              onMouseEnter={() => setSeleccionada(indice)}
+              onPointerEnter={(evento) => {
+                if (evento.pointerType === 'mouse') {
+                  setSeleccionada(indice)
+                }
+              }}
               onClick={() => setSeleccionada(indice)}
             >
               <span className="rango-numero">{item.numero}</span>
@@ -130,36 +150,38 @@ function Skills() {
 
         {/* Barras de nivel de la categoría seleccionada */}
         <AnimatePresence mode="wait">
-          <motion.section
-            key={categoria.id}
-            className="panel-skills"
-            initial={{ opacity: 0, x: 60 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -40 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="panel-skills-cabecera">{textoCategoria.titulo}</span>
+          {categoria && (
+            <motion.section
+              key={categoria.id}
+              className="panel-skills"
+              initial={{ opacity: 0, x: 60 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="panel-skills-cabecera">{t.skills.categorias[categoria.id].titulo}</span>
 
-            {categoria.skills.map((skill, indice) => (
-              <div key={skill.nombre} className="skill">
-                <span className="skill-chip">Skill</span>
-                <span className="skill-nombre">{skill.nombre}</span>
-                <span className="skill-nivel">
-                  <small>Lv</small> {skill.nivel}
-                </span>
-                <div className="skill-pista">
-                  <motion.div
-                    className="skill-relleno"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${skill.nivel}%` }}
-                    transition={{ duration: 0.6, delay: 0.1 + indice * 0.08, ease: 'easeOut' }}
-                  />
+              {categoria.skills.map((skill, indice) => (
+                <div key={skill.nombre} className="skill">
+                  <span className="skill-chip">Skill</span>
+                  <span className="skill-nombre">{skill.nombre}</span>
+                  <span className="skill-nivel">
+                    <small>Lv</small> {skill.nivel}
+                  </span>
+                  <div className="skill-pista">
+                    <motion.div
+                      className="skill-relleno"
+                      initial={{ width: 0 }}
+                      animate={{ width: `${skill.nivel}%` }}
+                      transition={{ duration: 0.6, delay: 0.1 + indice * 0.08, ease: 'easeOut' }}
+                    />
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
 
-            <p className="panel-skills-descripcion">{textoCategoria.descripcion}</p>
-          </motion.section>
+              <p className="panel-skills-descripcion">{t.skills.categorias[categoria.id].descripcion}</p>
+            </motion.section>
+          )}
         </AnimatePresence>
 
         <AyudaTeclas teclas={teclas} />

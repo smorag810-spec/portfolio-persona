@@ -226,11 +226,13 @@
     font-size: 26px;
   }
 
+  /* Pegado al borde izquierdo y SIEMPRE debajo de la lista:
+  17vh (donde empieza la lista) + lo que mide la lista (4 filas de 44px + huecos) */
   .panel-skills {
-    top: auto;
-    bottom: 9vh;
-    left: 3vw;
-    right: 3vw;
+    top: calc(17vh + 210px);
+    bottom: auto;
+    left: 1vw;
+    right: 0;
     width: auto;
     padding: 14px 16px 6px;
   }
@@ -255,9 +257,53 @@
   /* No cabe todo: en el móvil quitamos la frase de descripción */
   .panel-skills-descripcion {
     display: none;
+
   /* Vídeo: el personaje está a la derecha */
-  .video-seccion {
-    object-position: 92% center;
+  .video-skills {
+    object-position: 80% center;
   }
+  }
+}
+
+/* ===== Móviles bajitos (como el iPhone SE): todo más compacto para que quepa ===== */
+@media (max-width: 768px) and (max-height: 700px) {
+  .rangos {
+    top: 15vh;
+    gap: 4px;
+  }
+
+  .rango {
+    height: 36px;
+  }
+
+  .rango-titulo {
+    font-size: 16px;
+  }
+
+  .rango-valor {
+    font-size: 22px;
+  }
+
+  /* 4 filas de 36px + huecos */
+  .panel-skills {
+    top: calc(15vh + 170px);
+    padding: 10px 12px 4px;
+  }
+
+  .panel-skills-cabecera {
+    margin-bottom: 6px;
+  }
+
+  .skill {
+    margin-bottom: 4px;
+    padding: 3px 10px 5px;
+  }
+
+  .skill-nombre {
+    font-size: 13px;
+  }
+
+  .skill-nivel {
+    font-size: 15px;
   }
 }

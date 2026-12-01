@@ -103,7 +103,7 @@ function Proyectos() {
     <Transicion tipo="bloques">
       <main className="app">
         <video
-          className="video-seccion"
+          className="video-seccion video-proyectos"
           src={videoFondo}
           autoPlay
           loop
