@@ -1,48 +1,47 @@
 # Portfolio · Samuel Mora Gómez
 
-Portfolio personal inspirado en los menús de **Persona 3 Reload**, hecho con React mientras aprendía el framework.
+Personal portfolio inspired by the **Persona 3 Reload** menus, built with React while learning the framework.
 
-🔗 **Web:** https://smorag810-spec.github.io/portfolio-persona/
+🔗 **Live site:** https://smorag810-spec.github.io/portfolio-persona/
 
+![Main menu](docs/capturas/menu.jpg)
 
-![Menú principal](docs/capturas/menu.jpg)
+## 📸 Screenshots
 
-## 📸 Capturas
-
-| Sobre mí | Skills |
+| About me | Skills |
 |---|---|
-| ![Sobre mí](docs/capturas/sobre-mi.jpg) | ![Skills](docs/capturas/skills.jpg) |
+| ![About me](docs/capturas/sobre-mi.jpg) | ![Skills](docs/capturas/skills.jpg) |
 
-| Proyectos | Contacto |
+| Projects | Contact |
 |---|---|
-| ![Proyectos](docs/capturas/proyectos.jpg) | ![Contacto](docs/capturas/contacto.jpg) |
+| ![Projects](docs/capturas/proyectos.jpg) | ![Contact](docs/capturas/contacto.jpg) |
 
-**Versión móvil**
+**Mobile version**
 
-![Versión móvil](docs/capturas/movil.jpg)
+![Mobile version](docs/capturas/movil.jpg)
 
-## ✨ Características
+## ✨ Features
 
-- **Menú estilo Persona 3** con selección en cuña, animaciones y navegación con teclado (↑ ↓ Enter Esc).
-- **Vídeos de fondo** con bucle sin cortes y **transiciones** distintas para cada sección.
-- **Sobre mí:** tarjetas de "equipo" que se revelan con un panel animado.
-- **Skills:** categorías con RANK calculado a partir de mis niveles.
-- **Proyectos:** se cargan **automáticamente desde la API de GitHub**.
-- **Contacto:** enlaces directos y botón para copiar al portapapeles.
-- **Adaptado a móvil** y a pantallas táctiles.
-- **Publicación automática** en GitHub Pages con GitHub Actions en cada `git push`.
+- **Persona 3–style menu** with a wedge selection effect, animations and keyboard navigation (↑ ↓ Enter Esc).
+- **Background videos** with seamless loops and a **different transition** for each section.
+- **About me:** "party member" cards that reveal an animated info panel.
+- **Skills:** categories with a RANK calculated from my skill levels.
+- **Projects:** loaded **automatically from the GitHub API**.
+- **Contact:** direct links and a copy-to-clipboard button.
+- **Responsive** and touch-friendly on mobile.
+- **Automatic deployment** to GitHub Pages with GitHub Actions on every `git push`.
 
-## 🛠️ Tecnologías
+## 🛠️ Tech stack
 
-- [React](https://react.dev/) y [Vite](https://vite.dev/)
-- [React Router](https://reactrouter.com/) para las páginas
-- [Motion](https://motion.dev/) para las transiciones
-- CSS propio: `clip-path`, `@keyframes`, variables CSS, Grid, Flexbox y media queries
+- [React](https://react.dev/) and [Vite](https://vite.dev/)
+- [React Router](https://reactrouter.com/) for the pages
+- [Motion](https://motion.dev/) for the transitions
+- Custom CSS: `clip-path`, `@keyframes`, CSS variables, Grid, Flexbox and media queries
 - GitHub Actions + GitHub Pages
 
-## 💻 Cómo ejecutarlo en local
+## 💻 Run it locally
 
-Necesitas [Node.js](https://nodejs.org/) (versión LTS).
+You need [Node.js](https://nodejs.org/) (LTS version).
 
 ```bash
 git clone https://github.com/smorag810-spec/portfolio-persona.git
@@ -51,22 +50,22 @@ npm install
 npm run dev
 ```
 
-Abre `http://localhost:5173/portfolio-persona/` en el navegador.
+Then open `http://localhost:5173/portfolio-persona/` in your browser.
 
-## 📁 Estructura
+## 📁 Project structure
 
 ```text
 src/
-├── components/   Piezas reutilizables: menú, vídeos de fondo, transiciones...
-├── pages/        Una página por sección: Inicio, SobreMi, Skills, Proyectos, Contacto
-└── assets/       Vídeos e imágenes
+├── components/   Reusable pieces: menu, background videos, transitions...
+├── pages/        One page per section: Inicio, SobreMi, Skills, Proyectos, Contacto
+└── assets/       Videos and images
 ```
 
-## ⚠️ Aviso
+## ⚠️ Disclaimer
 
-Proyecto personal y sin ánimo de lucro, hecho por un fan con fines de aprendizaje. *Persona* es una marca de Atlus / SEGA. Los vídeos y las ilustraciones proceden de proyectos de la comunidad ([MdHussain121/Persona3_themed_website](https://github.com/MdHussain121/Persona3_themed_website) y [mikedimeji/persona-portfolio](https://github.com/mikedimeji/persona-portfolio)). El código de esta web es propio.
+Non-commercial fan project made for learning purposes. *Persona* is a trademark of Atlus / SEGA. The videos and illustrations come from community projects ([MdHussain121/Persona3_themed_website](https://github.com/MdHussain121/Persona3_themed_website) and [mikedimeji/persona-portfolio](https://github.com/mikedimeji/persona-portfolio)). All the code in this website is my own.
 
-## 📬 Contacto
+## 📬 Contact
 
 - GitHub: [smorag810-spec](https://github.com/smorag810-spec)
 - LinkedIn: [samuelmorag](https://www.linkedin.com/in/samuelmorag)
