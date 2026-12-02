@@ -148,6 +148,10 @@
   color: var(--color-texto);
 }
 
+/* Un poco de aire entre una línea destacada y la siguiente (por ejemplo, entre dos estudios) */
+.panel-linea + .panel-linea {
+  margin-top: 8px;
+}
 /* Texto largo */
 .panel-detalle {
   margin-top: 14px;

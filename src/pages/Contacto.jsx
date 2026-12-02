@@ -70,9 +70,11 @@ function textoACopiar(canal) {
   return canal.textoEnlace
 }
 
-// Posición y tamaño en pantalla de la carta pequeña (dentro del contenedor que le pasemos)
+// Posición y tamaño en pantalla de la carta pequeña (dentro del contenedor que le pasemos).
+// Si la carta todavía no está en pantalla (su ficha aún está apareciendo), devuelve null
 function posicionCarta(contenedor) {
-  return contenedor.querySelector('.carta-imagen').getBoundingClientRect()
+  const imagen = contenedor?.querySelector('.carta-imagen')
+  return imagen ? imagen.getBoundingClientRect() : null
 }
 
 // Abre el canal: el correo con el programa de email, y el resto en una pestaña nueva
@@ -109,8 +111,11 @@ function Contacto() {
 
   // Abre el visor: mide dónde está la carta pequeña y la "lanza" desde ahí
   function abrirCv() {
-    setCartaFuera(true)
-    setOrigenCarta(posicionCarta(cartaPequena.current))
+    const origen = posicionCarta(cartaPequena.current)
+    if (origen) {
+      setCartaFuera(true)
+      setOrigenCarta(origen)
+    }
   }
 
   // El CV se abre en el visor; los demás canales, como siempre
@@ -156,10 +161,12 @@ function Contacto() {
 
       if (evento.key === 'Enter') {
         if (canales[seleccionado].id === 'cv') {
-          // Igual que pulsar "Ver CV"
-          setCartaFuera(true)
-          setOrigenCarta(posicionCarta(cartaPequena.current))
-        } else {
+        // Igual que pulsar "Ver CV" (si la carta ya está en pantalla)
+          const origen = posicionCarta(cartaPequena.current)
+          if (origen) {
+            setCartaFuera(true)
+            setOrigenCarta(origen)
+          }else {
           abrirCanal(canales[seleccionado])
         }
       }

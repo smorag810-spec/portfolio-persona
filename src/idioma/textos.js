@@ -34,20 +34,21 @@ const textos = {
       tarjetas: {
         'sobre-mi': {
           titulo: 'Sobre mí',
-          lineas: ['Samuel Mora Gómez', 'Desarrollador web en formación'],
+          lineas: ['Samuel Mora Gómez', 'Desarrollador de software en formación'],
           detalle:
             'Estudiante de 2.º de DAW en Madrid. Me encanta crear interfaces cuidadas y aprendo construyendo proyectos reales, como este portfolio.',
         },
         formacion: {
           titulo: 'Formación',
-          lineas: ['Grado Superior en DAW', 'Madrid · Termino en 2027'],
-          detalle:
-            'Desarrollo de Aplicaciones Web: HTML, CSS, JavaScript, bases de datos y programación en servidor.',
+          lineas: [
+            'Grado Superior DAW · DIGITECH FP (2025-2027)',
+            'Bachillerato de Ciencias · IES Ramiro de Maeztu (2023-2025)',
+          ],
         },
         idiomas: {
           titulo: 'Idiomas',
           lineas: ['Español · Nativo', 'Inglés · Nivel B2'],
-          detalle: 'Nací en Estados Unidos y tengo un nivel B2 de inglés.',
+          detalle: 'Puedo leer documentación técnica y comunicarme en inglés con soltura.',
         },
       },
     },
@@ -71,9 +72,9 @@ const textos = {
           descripcion: 'Diseño de tablas y consultas para guardar la información de las aplicaciones.',
         },
         herramientas: {
-          titulo: 'Herramientas',
-          subtitulo: 'Mi equipo de trabajo',
-          descripcion: 'Lo que uso cada día para programar, probar y publicar.',
+          titulo: 'Despliegue',
+          subtitulo: 'Sistemas, servidores y herramientas',
+          descripcion: 'Control de versiones, Linux, contenedores y publicación automática. Este portfolio se publica solo con GitHub Actions.',
         },
       },
     },
@@ -93,7 +94,7 @@ const textos = {
 
     contacto: {
       titulo: 'Contacto',
-      disponible: 'Disponible para prácticas y primer empleo como desarrollador web',
+      disponible: 'Disponible para prácticas en desarrollo de software',
       usuario: 'Usuario',
       enlace: 'Enlace',
       copiar: 'Copiar',
@@ -139,20 +140,21 @@ const textos = {
       tarjetas: {
         'sobre-mi': {
           titulo: 'About me',
-          lineas: ['Samuel Mora Gómez', 'Web developer in training'],
+          lineas: ['Samuel Mora Gómez', 'Software developer in training'],
           detalle:
             "Second-year Web Application Development student in Madrid. I love building polished interfaces, and I learn by building real projects, like this portfolio.",
         },
         formacion: {
           titulo: 'Education',
-          lineas: ['Higher Diploma in Web App Development', 'Madrid · Graduating in 2027'],
-          detalle:
-            'Web Application Development (DAW): HTML, CSS, JavaScript, databases and server-side programming.',
+          lineas: [
+            'Web App Development (DAW) · DIGITECH FP (2025-2027)',
+            'Science Baccalaureate · IES Ramiro de Maeztu (2023-2025)',
+          ],
         },
         idiomas: {
           titulo: 'Languages',
           Slineas: ['Spanish · Native', 'English · B2 level'],
-          detalle: 'I was born in the United States and I have a B2 level of English.',
+          detalle: 'I can read technical documentation and communicate in English with ease.',
         },
       },
     },
@@ -176,9 +178,9 @@ const textos = {
           descripcion: 'Designing tables and queries to store application data.',
         },
         herramientas: {
-          titulo: 'Tools',
-          subtitulo: 'My everyday kit',
-          descripcion: 'What I use every day to code, test and deploy.',
+          titulo: 'Deployment',
+          subtitulo: 'Systems, servers and tools',
+          descripcion: 'Version control, Linux, containers and automated deployment. This portfolio deploys itself with GitHub Actions.',
         },
       },
     },
@@ -197,7 +199,7 @@ const textos = {
 
     contacto: {
       titulo: 'Contact',
-      disponible: 'Open to internships and first jobs as a web developer',
+      disponible: 'Open to software development internships',
       usuario: 'User',
       enlace: 'Link',
       copiar: 'Copy',
