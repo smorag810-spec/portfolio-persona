@@ -16,6 +16,10 @@ Personal portfolio inspired by the **Persona 3 Reload** menus, built with React 
 |---|---|
 | ![Projects](docs/capturas/proyectos.jpg) | ![Contact](docs/capturas/contacto.jpg) |
 
+**The CV comes out of a tarot card**
+
+![CV viewer](docs/capturas/cv.jpg)
+
 **Mobile version**
 
 ![Mobile version](docs/capturas/movil.jpg)
@@ -24,28 +28,31 @@ Personal portfolio inspired by the **Persona 3 Reload** menus, built with React 
 
 - **Persona 3–style menu** with a wedge selection effect, animations and keyboard navigation (↑ ↓ Enter Esc).
 - **Background videos** with seamless loops and a **different transition** for each section.
+- **Bilingual (Spanish / English):** the language is detected from the browser and the choice is remembered.
 - **About me:** "party member" cards that reveal an animated info panel.
 - **Skills:** categories with a RANK calculated from my skill levels.
 - **Projects:** loaded **automatically from the GitHub API**.
-- **Contact:** direct links and a copy-to-clipboard button.
-- **Responsive** and touch-friendly on mobile.
+- **Contact:** direct links, copy-to-clipboard, and my **CV inside a tarot card** that flies to the centre of the screen and flips to reveal it.
+- **Responsive** and touch-friendly on mobile, with attention to accessibility (keyboard, `aria` attributes, reduced motion).
 - **Automatic deployment** to GitHub Pages with GitHub Actions on every `git push`.
 
 ## 🛠️ Tech stack
 
 - [React](https://react.dev/) and [Vite](https://vite.dev/)
 - [React Router](https://reactrouter.com/) for the pages
-- [Motion](https://motion.dev/) for the transitions
-- Custom CSS: `clip-path`, `@keyframes`, CSS variables, Grid, Flexbox and media queries
+- [Motion](https://motion.dev/) for the transitions and the 3D card animations
+- React Context for the language switch (i18n)
+- Custom CSS: `clip-path`, `@keyframes`, 3D transforms, CSS variables, Grid, Flexbox and media queries
 - GitHub Actions + GitHub Pages
 
 ## 📁 Project structure
 
 ```text
 src/
-├── components/   Reusable pieces: menu, background videos, transitions...
+├── components/   Reusable pieces: menu, background videos, transitions, tarot card, CV viewer...
 ├── pages/        One page per section: Inicio, SobreMi, Skills, Proyectos, Contacto
-└── assets/       Videos and images
+├── idioma/       Spanish and English texts, and the language context
+└── assets/       Videos, images and the CV
 ```
 
 ## ⚠️ Disclaimer
