@@ -14,7 +14,8 @@ function idiomaInicial() {
   } catch {
     // Si el navegador no deja usar localStorage, seguimos con el del navegador
   }
-  return navigator.language.startsWith('es') ? 'es' : 'en'
+    // "|| ''" por si algún navegador no indica su idioma
+  return (navigator.language || '').startsWith('es') ? 'es' : 'en'
 }
 
 // Envuelve toda la web y le "presta" el idioma a todos los componentes

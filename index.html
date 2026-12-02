@@ -1,13 +1,79 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio</title>
+    <title>Samuel Mora Gómez · Portfolio</title>
   </head>
   <body>
     <div id="root"></div>
+
+    <!--
+      Pantalla de error: si algo falla, en vez de dejar la pantalla azul vacía,
+      explica qué ha pasado, ofrece recargar y enseña el error (para poder hacerle
+      una captura y arreglarlo). Está aquí, en JavaScript normal y sin React,
+      para que funcione incluso si React no llega a arrancar.
+    -->
+    <script>
+      window.mostrarPantallaDeError = function (detalle) {
+        var raiz = document.getElementById('root')
+        if (!raiz) return
+
+        raiz.innerHTML =
+          '<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;' +
+          'justify-content:center;gap:18px;padding:24px;text-align:center;color:#fff;' +
+          'font-family:Arial,sans-serif">' +
+          '<p style="font-size:22px;font-weight:bold">Algo ha fallado · Something went wrong</p>' +
+          '<button type="button" id="boton-recargar" style="padding:10px 26px;border:0;' +
+          'background:#fff;color:#0a1a3f;font-size:16px;font-weight:bold;cursor:pointer">' +
+          'Recargar · Reload</button>' +
+          '<p id="detalle-error" style="max-width:600px;font-size:12px;opacity:0.6;' +
+          'word-break:break-word"></p>' +
+          '</div>'
+
+        // El detalle se pone como texto (no como HTML) por seguridad
+        document.getElementById('detalle-error').textContent = String(detalle)
+        document.getElementById('boton-recargar').onclick = function () {
+          location.reload()
+        }
+      }
+
+      // Plan B por si la web no llega a arrancar (por ejemplo, si el navegador tenía
+      // guardada una versión antigua de esta página justo después de publicar cambios).
+      // Si a los 5 segundos #root sigue vacío: recarga UNA vez. Si sigue igual, muestra el mensaje
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var raiz = document.getElementById('root')
+          if (!raiz) return
+
+          // La web ha arrancado bien: olvidamos que alguna vez recargamos
+          if (raiz.children.length > 0) {
+            try {
+              sessionStorage.removeItem('web-recargada')
+            } catch (e) {
+              // Nada que hacer
+            }
+            return
+          }
+
+          var yaRecargada = false
+          try {
+            yaRecargada = sessionStorage.getItem('web-recargada') === 'si'
+            sessionStorage.setItem('web-recargada', 'si')
+          } catch (e) {
+            yaRecargada = true
+          }
+
+          if (yaRecargada) {
+            window.mostrarPantallaDeError('La web no ha podido arrancar / The site could not start')
+          } else {
+            location.reload()
+          }
+        }, 5000)
+      })
+    </script>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

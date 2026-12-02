@@ -208,10 +208,8 @@ const textos = {
         github: 'See my code',
         linkedin: 'Connect with me',
         email: 'Send me an email',
-        cv: 'View résumé',
+        cv: 'View CV',
       },
-      cvTexto: 'My one-page résumé as a PDF (in Spanish).',
-      cv: 'View CV',
       cvTexto: 'My one-page CV as a PDF (in Spanish).',
       descargar: 'Download',
       cerrar: 'Close',
@@ -219,5 +217,4 @@ const textos = {
     },
   },
 }
-
 export default textos
