@@ -6,7 +6,7 @@ import personaje1 from '../assets/char1.png'
 import personaje2 from '../assets/char2.png'
 import personaje3 from '../assets/char3.png'
 import carta from '../assets/carta.jpg'
-import cvPdf from '../assets/CV_Samuel_Mora_Gomez_portfolio.pdf'
+import cvPdf from '../assets/CV_Samuel_Mora_Gomez.pdf'
 import VideoBucle from '../components/VideoBucle'
 import CartaTarot from '../components/CartaTarot'
 import VisorCV from '../components/VisorCV'
@@ -161,12 +161,13 @@ function Contacto() {
 
       if (evento.key === 'Enter') {
         if (canales[seleccionado].id === 'cv') {
-        // Igual que pulsar "Ver CV" (si la carta ya está en pantalla)
+          // Igual que pulsar "Ver CV" (si la carta ya está en pantalla)
           const origen = posicionCarta(cartaPequena.current)
           if (origen) {
             setCartaFuera(true)
             setOrigenCarta(origen)
-          }else {
+          }
+        } else {
           abrirCanal(canales[seleccionado])
         }
       }
