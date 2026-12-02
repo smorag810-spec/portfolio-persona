@@ -144,16 +144,18 @@ const textos = {
           detalle:
             "Second-year Web Application Development student in Madrid. I love building polished interfaces, and I learn by building real projects, like this portfolio.",
         },
-        formacion: {
+                formacion: {
           titulo: 'Education',
           lineas: [
             'Web App Development (DAW) · DIGITECH FP (2025-2027)',
             'Science Baccalaureate · IES Ramiro de Maeztu (2023-2025)',
           ],
+          detalle:
+            'Web Application Development (DAW): HTML, CSS, JavaScript, databases and server-side programming.',
         },
         idiomas: {
           titulo: 'Languages',
-          Slineas: ['Spanish · Native', 'English · B2 level'],
+          lineas: ['Spanish · Native', 'English · B2 level'],
           detalle: 'I can read technical documentation and communicate in English with ease.',
         },
       },
