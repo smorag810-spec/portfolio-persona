@@ -51,9 +51,38 @@ Personal portfolio inspired by the **Persona 3 Reload** menus, built with React 
 src/
 ├── components/   Reusable pieces: menu, background videos, transitions, tarot card, CV viewer...
 ├── pages/        One page per section: Inicio, SobreMi, Skills, Proyectos, Contacto
+├── hooks/        Custom hooks: useTeclado (keyboard controls for every section)
 ├── idioma/       Spanish and English texts, and the language context
 └── assets/       Videos, images and the CV
 ```
+
+## 🚀 Run locally
+
+You need [Node.js](https://nodejs.org/) (LTS version) and npm.
+
+```bash
+git clone https://github.com/smorag810-spec/portfolio-persona.git
+cd portfolio-persona
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173/portfolio-persona/ in your browser.
+
+Other scripts: `npm run build` (production build), `npm run preview` (test the build) and `npm run lint` (ESLint).
+
+## 📚 What I learned
+
+- **React fundamentals:** components, props, state (`useState`) and effects (`useEffect`).
+- **Custom hooks:** `useIdioma` for the language, and `useTeclado` to handle the keyboard controls in one place instead of repeating the same code on every page.
+- **Working with an API:** loading my repositories from the GitHub REST API with `fetch` and `async/await`, with loading and error states.
+- **React Context** to share the language with the whole app without passing props down.
+- **Animations with Motion:** page transitions, a 3D card flip and a FLIP animation.
+- **Advanced CSS:** `clip-path`, 3D transforms, responsive layouts and touch support.
+- **Performance:** compressing the videos with ffmpeg (from about 173 MB to about 20 MB) and building a seamless video loop.
+- **CI/CD:** automatic deployment to GitHub Pages with GitHub Actions, and why a broken build stops the deploy.
+- **Open Graph tags,** so the link shows a preview image when it is shared on LinkedIn.
+- **Debugging:** finding the cause of a blank screen and adding a fallback error screen.
 
 ## ⚠️ Disclaimer
 
