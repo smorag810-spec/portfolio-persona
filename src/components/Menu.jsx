@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useIdioma } from '../idioma/contexto'
+import { useTeclado } from '../hooks/useTeclado'
 import './Menu.css'
 
 // Lista de opciones del menú.
@@ -30,32 +31,15 @@ function Menu() {
     setTimeout(() => navigate(`/${opciones[indice].id}`), 300)
   }
 
-  // Escuchamos el teclado mientras el menú está en pantalla
-  useEffect(() => {
-    function alPulsarTecla(evento) {
-      if (evento.key === 'ArrowDown') {
-        evento.preventDefault()
-        // Baja una; si está en la última, vuelve a la primera
-        setSeleccionada((seleccionada + 1) % opciones.length)
-      }
-
-      if (evento.key === 'ArrowUp') {
-        evento.preventDefault()
-        // Sube una; si está en la primera, salta a la última
-        setSeleccionada((seleccionada - 1 + opciones.length) % opciones.length)
-      }
-
-      if (evento.key === 'Enter') {
-        // Vamos a la página de la opción: por ejemplo, /sobre-mi
-        navigate(`/${opciones[seleccionada].id}`)
-      }
-    }
-
-    window.addEventListener('keydown', alPulsarTecla)
-
-    // Limpieza: dejamos de escuchar cuando el efecto se repite o el menú desaparece
-    return () => window.removeEventListener('keydown', alPulsarTecla)
-  }, [seleccionada, navigate])
+  // Qué hace cada tecla mientras el menú está en pantalla
+  useTeclado({
+    // Baja una; si está en la última, vuelve a la primera
+    ArrowDown: () => setSeleccionada((seleccionada + 1) % opciones.length),
+    // Sube una; si está en la primera, salta a la última
+    ArrowUp: () => setSeleccionada((seleccionada - 1 + opciones.length) % opciones.length),
+    // Vamos a la página de la opción: por ejemplo, /sobre-mi
+    Enter: () => navigate(`/${opciones[seleccionada].id}`),
+  })
 
   return (
     <nav className="menu">
