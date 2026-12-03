@@ -2,15 +2,42 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Samuel Mora Gómez · Portfolio</title>
-  </head>    
+
+    <!-- Descripción: la que enseña Google debajo del título en los resultados -->
+    <meta
+      name="description"
+      content="Desarrollador de software en formación. Portfolio interactivo hecho con React, inspirado en los menús de Persona 3 Reload."
+    />
+
+    <!--
+      Open Graph: lo que leen LinkedIn, WhatsApp, Discord... para crear la "tarjeta"
+      de vista previa cuando alguien pega el enlace. La imagen TIENE que ser una URL
+      completa (con https://): estas webs no saben dónde está "/vista-previa.jpg".
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://smorag810-spec.github.io/portfolio-persona/" />
+    <meta property="og:title" content="Samuel Mora Gómez · Portfolio" />
+    <meta
+      property="og:description"
+      content="Desarrollador de software en formación. Disponible para prácticas en desarrollo de software."
+    />
+    <meta property="og:image" content="https://smorag810-spec.github.io/portfolio-persona/vista-previa.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="Menú principal del portfolio, al estilo de Persona 3 Reload" />
+    <meta property="og:locale" content="es_ES" />
+
+    <!-- Lo mismo para X (Twitter): tarjeta con imagen grande -->
+    <meta name="twitter:card" content="summary_large_image" />
+
     <!-- Icono de la pestaña: PNG para los navegadores que no entienden SVG (como Safari) y SVG para el resto -->
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Icono al guardar la web en la pantalla de inicio del iPhone -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
   <body>
     <div id="root"></div>
 
