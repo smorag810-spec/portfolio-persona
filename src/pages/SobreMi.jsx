@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import videoFondo from '../assets/sobre-mi.mp4'
@@ -11,6 +11,7 @@ import retrato3 from '../assets/mainf.jpeg'
 import Transicion from '../components/Transicion'
 import AyudaTeclas from '../components/AyudaTeclas'
 import { useIdioma } from '../idioma/contexto'
+import { useTeclado } from '../hooks/useTeclado'
 import './Seccion.css'
 import './SobreMi.css'
 
@@ -67,35 +68,13 @@ function SobreMi() {
     }
   }
 
-  // Controles de teclado de esta página
-  useEffect(() => {
-    function alPulsarTecla(evento) {
-      if (evento.key === 'ArrowDown') {
-        evento.preventDefault()
-        setSeleccionada((seleccionada + 1) % tarjetas.length)
-      }
-
-      if (evento.key === 'ArrowUp') {
-        evento.preventDefault()
-        setSeleccionada((seleccionada - 1 + tarjetas.length) % tarjetas.length)
-      }
-
-      if (evento.key === 'Enter') {
-        setRevelado(!revelado)
-      }
-
-      if (evento.key === 'Escape') {
-        if (revelado) {
-          setRevelado(false)
-        } else {
-          navigate('/')
-        }
-      }
-    }
-
-    window.addEventListener('keydown', alPulsarTecla)
-    return () => window.removeEventListener('keydown', alPulsarTecla)
-  }, [seleccionada, revelado, navigate])
+  // Controles de teclado de esta página: reutilizan las mismas funciones que los botones
+  useTeclado({
+    ArrowDown: () => setSeleccionada((seleccionada + 1) % tarjetas.length),
+    ArrowUp: () => setSeleccionada((seleccionada - 1 + tarjetas.length) % tarjetas.length),
+    Enter: alternarPanel,
+    Escape: volver,
+  })
 
   // Teclas que se muestran abajo a la derecha
   const teclas = [

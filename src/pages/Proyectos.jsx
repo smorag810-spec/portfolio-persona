@@ -5,6 +5,7 @@ import videoFondo from '../assets/proyectos.mp4'
 import Transicion from '../components/Transicion'
 import AyudaTeclas from '../components/AyudaTeclas'
 import { useIdioma } from '../idioma/contexto'
+import { useTeclado } from '../hooks/useTeclado'
 import './Seccion.css'
 import './Proyectos.css'
 
@@ -62,36 +63,22 @@ function Proyectos() {
     window.open(proyecto.html_url, '_blank', 'noopener,noreferrer')
   }
 
+  // Mientras no hayan llegado los proyectos, las flechas y Enter no hacen nada
+  const hayProyectos = proyectos.length > 0
+
   // Controles de teclado de esta página
-  useEffect(() => {
-    function alPulsarTecla(evento) {
-      if (evento.key === 'Escape') {
-        navigate('/')
-      }
-
-      // Sin proyectos no hay nada que seleccionar
-      if (proyectos.length === 0) {
-        return
-      }
-
-      if (evento.key === 'ArrowDown') {
-        evento.preventDefault()
-        setSeleccionado((seleccionado + 1) % proyectos.length)
-      }
-
-      if (evento.key === 'ArrowUp') {
-        evento.preventDefault()
-        setSeleccionado((seleccionado - 1 + proyectos.length) % proyectos.length)
-      }
-
-      if (evento.key === 'Enter') {
-        window.open(proyectos[seleccionado].html_url, '_blank', 'noopener,noreferrer')
-      }
-    }
-
-    window.addEventListener('keydown', alPulsarTecla)
-    return () => window.removeEventListener('keydown', alPulsarTecla)
-  }, [seleccionado, proyectos, navigate])
+  useTeclado({
+    Escape: () => navigate('/'),
+    ArrowDown: () => {
+      if (hayProyectos) setSeleccionado((seleccionado + 1) % proyectos.length)
+    },
+    ArrowUp: () => {
+      if (hayProyectos) setSeleccionado((seleccionado - 1 + proyectos.length) % proyectos.length)
+    },
+    Enter: () => {
+      if (hayProyectos) abrirProyecto(proyectos[seleccionado])
+    },
+  })
 
   const teclas = [
     { tecla: '↑ ↓', texto: t.teclas.seleccionar },

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import videoFondo from '../assets/contacto.mp4'
@@ -13,6 +13,7 @@ import VisorCV from '../components/VisorCV'
 import Transicion from '../components/Transicion'
 import AyudaTeclas from '../components/AyudaTeclas'
 import { useIdioma } from '../idioma/contexto'
+import { useTeclado } from '../hooks/useTeclado'
 import './Seccion.css'
 import './Contacto.css'
 
@@ -138,58 +139,23 @@ function Contacto() {
     }
   }
 
-  // Controles de teclado de esta página
-  useEffect(() => {
-    async function alPulsarTecla(evento) {
-      // Con el visor del CV abierto, solo funciona Escape (para cerrarlo)
-      if (cvAbierto) {
-        if (evento.key === 'Escape') {
-          setOrigenCarta(null)
+  // Cierra el visor del CV
+  const cerrarCv = () => setOrigenCarta(null)
+
+  // Controles de teclado de esta página.
+  // Con el visor del CV abierto, solo funciona Escape (para cerrarlo)
+  useTeclado(
+    cvAbierto
+      ? { Escape: cerrarCv }
+      : {
+          ArrowDown: () => setSeleccionado((seleccionado + 1) % canales.length),
+          ArrowUp: () => setSeleccionado((seleccionado - 1 + canales.length) % canales.length),
+          Enter: () => abrir(canal),
+          c: () => copiar(textoACopiar(canal)),
+          C: () => copiar(textoACopiar(canal)),
+          Escape: () => navigate('/'),
         }
-        return
-      }
-
-      if (evento.key === 'ArrowDown') {
-        evento.preventDefault()
-        setSeleccionado((seleccionado + 1) % canales.length)
-      }
-
-      if (evento.key === 'ArrowUp') {
-        evento.preventDefault()
-        setSeleccionado((seleccionado - 1 + canales.length) % canales.length)
-      }
-
-      if (evento.key === 'Enter') {
-        if (canales[seleccionado].id === 'cv') {
-          // Igual que pulsar "Ver CV" (si la carta ya está en pantalla)
-          const origen = posicionCarta(cartaPequena.current)
-          if (origen) {
-            setCartaFuera(true)
-            setOrigenCarta(origen)
-          }
-        } else {
-          abrirCanal(canales[seleccionado])
-        }
-      }
-
-      if (evento.key === 'c' || evento.key === 'C') {
-        try {
-          await navigator.clipboard.writeText(textoACopiar(canales[seleccionado]))
-          setCopiado(true)
-          setTimeout(() => setCopiado(false), 1500)
-        } catch {
-          // Si el navegador no deja copiar, no hacemos nada
-        }
-      }
-
-      if (evento.key === 'Escape') {
-        navigate('/')
-      }
-    }
-
-    window.addEventListener('keydown', alPulsarTecla)
-    return () => window.removeEventListener('keydown', alPulsarTecla)
-  }, [seleccionado, navigate, cvAbierto])
+  )
 
   const teclas = [
     { tecla: '↑ ↓', texto: t.teclas.seleccionar },
@@ -313,7 +279,7 @@ function Contacto() {
                 descargar: t.contacto.descargar,
                 cerrar: t.contacto.cerrar,
               }}
-              alCerrar={() => setOrigenCarta(null)}
+              alCerrar={cerrarCv}
             />
           )}
         </AnimatePresence>

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import videoFondo from '../assets/skills.mp4'
 import Transicion from '../components/Transicion'
 import AyudaTeclas from '../components/AyudaTeclas'
 import { useIdioma } from '../idioma/contexto'
+import { useTeclado } from '../hooks/useTeclado'
 import './Seccion.css'
 import './Skills.css'
 
@@ -70,46 +71,33 @@ function Skills() {
   // Si no hay ninguna seleccionada, "categoria" vale null
   const categoria = seleccionada === null ? null : categorias[seleccionada]
 
-  // Controles de teclado de esta página
-  useEffect(() => {
-    function alPulsarTecla(evento) {
-      if (evento.key === 'ArrowDown') {
-        evento.preventDefault()
-        // Si no hay ninguna, empieza por la primera
-        setSeleccionada(seleccionada === null ? 0 : (seleccionada + 1) % categorias.length)
-      }
-
-      if (evento.key === 'ArrowUp') {
-        evento.preventDefault()
-        // Si no hay ninguna, empieza por la última
-        setSeleccionada(
-          seleccionada === null
-            ? categorias.length - 1
-            : (seleccionada - 1 + categorias.length) % categorias.length
-        )
-      }
-
-      if (evento.key === 'Escape') {
-        // Si hay un panel abierto, lo cierra; si no, vuelve al menú
-        if (seleccionada !== null) {
-          setSeleccionada(null)
-        } else {
-          navigate('/')
-        }
-      }
+  // Esc: si hay un panel abierto, lo cierra; si no, vuelve al menú
+  function volver() {
+    if (seleccionada !== null) {
+      setSeleccionada(null)
+    } else {
+      navigate('/')
     }
+  }
 
-    window.addEventListener('keydown', alPulsarTecla)
-    return () => window.removeEventListener('keydown', alPulsarTecla)
-  }, [seleccionada, navigate])
+  // Controles de teclado de esta página
+  useTeclado({
+    // Si no hay ninguna seleccionada, empieza por la primera
+    ArrowDown: () =>
+      setSeleccionada(seleccionada === null ? 0 : (seleccionada + 1) % categorias.length),
+    // Si no hay ninguna seleccionada, empieza por la última
+    ArrowUp: () =>
+      setSeleccionada(
+        seleccionada === null
+          ? categorias.length - 1
+          : (seleccionada - 1 + categorias.length) % categorias.length
+      ),
+    Escape: volver,
+  })
 
   const teclas = [
     { tecla: '↑ ↓', texto: t.teclas.categoria },
-      {
-      tecla: 'Esc',
-      texto: t.teclas.volver,
-      alPulsar: () => (seleccionada !== null ? setSeleccionada(null) : navigate('/')),
-    },
+    { tecla: 'Esc', texto: t.teclas.volver, alPulsar: volver },
   ]
 
   return (
